@@ -31,6 +31,14 @@ a{color:#F4F1EA}a:hover{color:#FF5A1F}
 .tp::after{content:"";position:absolute;right:-.08em;bottom:.08em;width:.07em;height:.78em;background:#FF5A1F;opacity:0;animation:cur .1s steps(1,end) forwards;animation-delay:inherit}
 @keyframes cur{0%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.tp::after{animation:none;opacity:0}.tp,.caret,.mq,.rise,.spin,.hop,.spin.breathe,.breathe-solo{animation:none}}
+@keyframes flow{0%{background-position:0% 50%}100%{background-position:166.667% 50%}}
+.btn-flow{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(110deg,#D4FF3A 0%,#D4FF3A 14%,#F2D946 26%,#FF8F40 38%,#FF6A2A 46%,#FF6A2A 54%,#FF8F40 62%,#F2D946 74%,#D4FF3A 86%,#D4FF3A 100%);background-size:250% 100%;animation:flow 4s linear infinite,glow 2.4s ease-in-out infinite;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+@keyframes glow{0%{box-shadow:0 0 16px 4px rgba(212,255,58,.30),0 0 28px 6px rgba(255,138,61,.22)}50%{box-shadow:0 0 56px 22px rgba(212,255,58,.55),0 0 80px 30px rgba(255,138,61,.20)}100%{box-shadow:0 0 16px 4px rgba(212,255,58,.30),0 0 28px 6px rgba(255,138,61,.22)}}
+.btn-flow:hover{transform:translateY(-2px);animation-duration:1.6s,1.2s}
+.btn-flow .arr{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.btn-flow:hover .arr{transform:rotate(-45deg)}
+.btn-flow:focus-visible{outline:2px solid #0D0D0F;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.btn-flow{animation:none}.btn-flow,.btn-flow .arr{transition:none}}
 *{box-sizing:border-box}
 .count{font-variant-numeric:tabular-nums}
 img{max-width:100%;display:block}
@@ -118,45 +126,45 @@ img{max-width:100%;display:block}
 <p style="margin: 0 0 16px; font-size: 15px; font-weight: 700; letter-spacing: 0.24em; color: #D8430F">PORTFOLIO</p>
 <h2 style="margin: 0; font-size: clamp(40px, 5vw, 72px); line-height: 1; font-weight: 900; letter-spacing: -0.02em">우리가 만든 순간들</h2>
 </div>
-<a href="portfolio.html" style="text-decoration: none; color: #0D0D0F; border: 1px solid #0D0D0F; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 15px">전체 보기 →</a>
+<a href="portfolio.html" class="btn-flow" style="text-decoration: none; color: #0D0D0F; padding: 16px 30px; border-radius: 999px; font-weight: 800; font-size: 16px">전체 보기 <span class="arr" aria-hidden="true">→</span></a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px 28px">
-<a href="project.html" style="text-decoration: none; color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px">프로젝트 대표 사진</div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #FF5A1F; color: #0D0D0F; padding: 5px 12px; border-radius: 999px">행사</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">기획 · 운영</span></div>
-<div style="font-size: 24px; font-weight: 800">[프로젝트명]</div>
-<div style="font-size: 15px; color: #5C5850">[고객사] · [연도]</div>
-</a>
-<a href="project.html" style="text-decoration: none; color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px">프로젝트 대표 사진</div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #D4FF3A; color: #0D0D0F; padding: 5px 12px; border-radius: 999px">팝업스토어</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">기획 · 디자인 · 시공</span></div>
-<div style="font-size: 24px; font-weight: 800">[프로젝트명]</div>
-<div style="font-size: 15px; color: #5C5850">[고객사] · [연도]</div>
-</a>
-<a href="project.html" style="text-decoration: none; color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px">프로젝트 대표 사진</div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #0D0D0F; color: #F4F1EA; padding: 5px 12px; border-radius: 999px">전시</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">디자인 · 시공 · 운영</span></div>
-<div style="font-size: 24px; font-weight: 800">[프로젝트명]</div>
-<div style="font-size: 15px; color: #5C5850">[고객사] · [연도]</div>
-</a>
-<a href="project.html" style="text-decoration: none; color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px">프로젝트 대표 사진</div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #FF5A1F; color: #0D0D0F; padding: 5px 12px; border-radius: 999px">브랜드 체험</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">기획 · 디자인</span></div>
-<div style="font-size: 24px; font-weight: 800">[프로젝트명]</div>
-<div style="font-size: 15px; color: #5C5850">[고객사] · [연도]</div>
-</a>
-<a href="project.html" style="text-decoration: none; color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px">프로젝트 대표 사진</div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #D4FF3A; color: #0D0D0F; padding: 5px 12px; border-radius: 999px">행사</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">기획 · 운영 · 결과 관리</span></div>
-<div style="font-size: 24px; font-weight: 800">[프로젝트명]</div>
-<div style="font-size: 15px; color: #5C5850">[고객사] · [연도]</div>
-</a>
-<a href="project.html" style="text-decoration: none; color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px">프로젝트 대표 사진</div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #0D0D0F; color: #F4F1EA; padding: 5px 12px; border-radius: 999px">팝업스토어</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">기획 · 디자인 · 시공 · 운영</span></div>
-<div style="font-size: 24px; font-weight: 800">[프로젝트명]</div>
-<div style="font-size: 15px; color: #5C5850">[고객사] · [연도]</div>
-</a>
+<div style="color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px"><img src="images/project01.jpg" alt="듀오마트 서울 팝업스토어 현장 사진" loading="lazy"></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #FF5A1F; color: #0D0D0F; padding: 5px 12px; border-radius: 999px">팝업스토어</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">디자인 · 시공</span></div>
+<div style="font-size: 24px; font-weight: 800">듀오마트 서울</div>
+<div style="font-size: 15px; color: #5C5850">듀오링고 / 대학내일 · 2026.12</div>
+</div>
+<div style="color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px"><img src="images/project02.jpg" alt="2026 삼성 C-Lab 스타트업 데모데이 무대 현장 사진" loading="lazy"></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #D4FF3A; color: #0D0D0F; padding: 5px 12px; border-radius: 999px">행사</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">기획 · 운영 · 디자인 · 시공 · 시스템</span></div>
+<div style="font-size: 24px; font-weight: 800">2026 SAMSUNG C-LAB STARTUP DEMODAY</div>
+<div style="font-size: 15px; color: #5C5850">SAMSUNG · 2026.11</div>
+</div>
+<div style="color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px"><img src="images/project03.jpg" alt="2026 idHAIR AWARDS 무대 디자인" loading="lazy"></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #0D0D0F; color: #F4F1EA; padding: 5px 12px; border-radius: 999px">행사</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">디자인 · 시공 · 시스템</span></div>
+<div style="font-size: 24px; font-weight: 800">2026 idHAIR AWARDS</div>
+<div style="font-size: 15px; color: #5C5850">idHAIR, NHR · 2026.12</div>
+</div>
+<div style="color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px"><img src="images/project04.jpg" alt="KT nap nap 신경 끌 자유 브랜드 체험 공간" loading="lazy"></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #FF5A1F; color: #0D0D0F; padding: 5px 12px; border-radius: 999px">브랜드 체험</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">디자인 · 시공 · 시스템</span></div>
+<div style="font-size: 24px; font-weight: 800">KT nap nap 신경 끌 자유</div>
+<div style="font-size: 15px; color: #5C5850">KT · 2026.11</div>
+</div>
+<div style="color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px"><img src="images/project05.jpg" alt="2026 Nature Conference: Autonomous Robotics 현장 사진" loading="lazy"></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #D4FF3A; color: #0D0D0F; padding: 5px 12px; border-radius: 999px">컨퍼런스</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">기획 · 운영 · 디자인 · 시공 · 시스템</span></div>
+<div style="font-size: 24px; font-weight: 800">2026 Nature Conference : Autonomous Robotics</div>
+<div style="font-size: 15px; color: #5C5850">Nature, KAIST · 2026.10</div>
+</div>
+<div style="color: #0D0D0F; display: flex; flex-direction: column; gap: 16px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #E2DDD2; display: flex; align-items: center; justify-content: center; color: #6B665C; font-size: 15px"><img src="images/project06.jpg" alt="2026 Google Student Ambassador 킥오프 포토존" loading="lazy"></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700"><span style="background: #0D0D0F; color: #F4F1EA; padding: 5px 12px; border-radius: 999px">행사</span><span style="border: 1px solid #0D0D0F; padding: 4px 11px; border-radius: 999px">디자인 · 시공 · 시스템</span></div>
+<div style="font-size: 24px; font-weight: 800">2026 Google Student Ambassador</div>
+<div style="font-size: 15px; color: #5C5850">Google · 2026.07–12</div>
+</div>
 </div>
 </div>
 </section>
