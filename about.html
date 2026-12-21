@@ -16,6 +16,7 @@ a{color:#F4F1EA}a:hover{color:#FF5A1F}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 @media (prefers-reduced-motion: reduce){.rise{animation:none}}
 *{box-sizing:border-box}
+.count{font-variant-numeric:tabular-nums}
 img{max-width:100%;display:block}
 [data-picture-slot]{overflow:hidden}
 [data-picture-slot] img{width:100%;height:100%;object-fit:cover}
@@ -63,9 +64,9 @@ img{max-width:100%;display:block}
 
 <section style="max-width: 1280px; margin: 0 auto; padding: 120px 40px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
-<div style="border-top: 2px solid #F4F1EA; padding-top: 28px"><div style="font-size: 80px; font-weight: 900; line-height: 1">[00]<span style="color: #FF5A1F">+</span></div><div style="margin-top: 14px; font-size: 17px; color: #B9B6AE">YEARS · 경력</div></div>
-<div style="border-top: 2px solid #F4F1EA; padding-top: 28px"><div style="font-size: 80px; font-weight: 900; line-height: 1">[000]<span style="color: #FF5A1F">+</span></div><div style="margin-top: 14px; font-size: 17px; color: #B9B6AE">PROJECTS · 프로젝트</div></div>
-<div style="border-top: 2px solid #F4F1EA; padding-top: 28px"><div style="font-size: 80px; font-weight: 900; line-height: 1">[00]<span style="color: #FF5A1F">+</span></div><div style="margin-top: 14px; font-size: 17px; color: #B9B6AE">CLIENTS · 클라이언트</div></div>
+<div style="border-top: 2px solid #F4F1EA; padding-top: 28px"><div style="font-size: 80px; font-weight: 900; line-height: 1"><span class="count">20</span><span style="color: #FF5A1F">+</span></div><div style="margin-top: 14px; font-size: 17px; color: #B9B6AE">YEARS · 경력</div></div>
+<div style="border-top: 2px solid #F4F1EA; padding-top: 28px"><div style="font-size: 80px; font-weight: 900; line-height: 1"><span class="count">200</span><span style="color: #FF5A1F">+</span></div><div style="margin-top: 14px; font-size: 17px; color: #B9B6AE">PROJECTS · 프로젝트</div></div>
+<div style="border-top: 2px solid #F4F1EA; padding-top: 28px"><div style="font-size: 80px; font-weight: 900; line-height: 1"><span class="count">100</span><span style="color: #FF5A1F">+</span></div><div style="margin-top: 14px; font-size: 17px; color: #B9B6AE">CLIENTS · 클라이언트</div></div>
 </div>
 </section>
 
@@ -136,5 +137,18 @@ img{max-width:100%;display:block}
 </footer>
 
 </div>
+<script>
+// 숫자 카운팅: 화면에 보이면 0부터 적힌 숫자까지 올라갑니다. 숫자는 글자만 고치면 됩니다.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  function run(el) {
+    var to = +el.dataset.to, t0 = null, d = 1600;
+    function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / d, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }); }, { threshold: 0.4 });
+  document.querySelectorAll('.count').forEach(function (el) { el.dataset.to = parseInt(el.textContent, 10) || 0; el.textContent = '0'; io.observe(el); });
+})();
+</script>
 </body>
 </html>
