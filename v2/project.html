@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이고플랜컴 프로젝트 상세</title>
-<meta name="claude:search" content="이고플랜컴 프로젝트 상세 화면 견본. 대표 사진, 고객사·일정·장소·담당 범위, 프로젝트 소개, 추가 사진 자리가 있습니다.">
+<meta name="claude:search" content="이고플랜컴 포트폴리오 상세 화면 견본. 프로젝트명과 고객사·대행사·날짜·장소·담당 업무, 고객이 바란 점과 해결 방법, 3D 시안과 같은 각도 현장 사진을 밀어서 비교하는 화면, 디테일·사람 사진이 차례로 나옵니다.">
 <meta name="description" content="기획부터 행사 진행, 결과 관리까지. 오프라인 행사·팝업스토어·브랜드 체험 공간 기획사 이고플랜컴">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,45 +34,112 @@ fetch('intro.html').then(r => r.text()).then(t => {
 </ul>
 <a class="btn d" href="contact.html">프로젝트 문의 <i aria-hidden="true">↗</i></a>
 </nav>
-
-<header class="ph" style="padding-bottom:48px">
+<header class="ph pd-head">
 <div class="wrap">
 <a class="btn d rv" href="portfolio.html" style="margin-bottom:36px">포트폴리오 목록 <i aria-hidden="true">←</i></a>
-<div class="rv" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px"><span class="pill">행사</span><span class="pill">기획 · 운영 · 디자인 · 시공 · 시스템</span></div>
-<h1 class="rv" style="font-size:clamp(30px,4.2vw,72px)">2026 SAMSUNG C-LAB<br>STARTUP DEMODAY<em>.</em></h1>
+<div class="rv pd-tags"><span class="pill" id="pCat">팝업스토어</span></div>
+<h1 class="rv" id="pTitle">DUOMART<br>SEOUL<em>.</em></h1>
+<p class="lead rv" id="pName">듀오마트 서울 팝업스토어</p>
+<dl class="pd-meta rv">
+<div><dt>CLIENT</dt><dd id="pClient">듀오링고</dd></div>
+<div><dt>AGENCY</dt><dd id="pAgency">대학내일</dd></div>
+<div><dt>DATE</dt><dd id="pDate">2026.12</dd></div>
+<div><dt>PLACE</dt><dd id="pPlace">[장소]</dd></div>
+<div class="wide"><dt>WHAT WE DID</dt><dd class="chips" id="pRole"><span>공간 디자인</span><span>시공</span></dd></div>
+</dl>
 </div>
 </header>
 
 <section class="sec" style="padding-top:0">
 <div class="wrap">
-<div class="tile hero-img rv"><img src="images/project02.jpg" alt="2026 SAMSUNG C-LAB STARTUP DEMODAY 무대"></div>
-<dl class="meta rv" style="margin:16px 0 0">
-<div class="glass"><dt>CLIENT</dt><dd>SAMSUNG</dd></div>
-<div class="glass"><dt>DATE</dt><dd>2026.11</dd></div>
-<div class="glass"><dt>PLACE</dt><dd>[장소]</dd></div>
-<div class="glass"><dt>ROLE</dt><dd>기획 · 운영 · 디자인 · 시공 · 시스템</dd></div>
-</dl>
+<div class="tile hero-img rv"><img id="pHero" src="images/project01.jpg" alt="듀오마트 서울 팝업스토어 3D 전경"></div>
 </div>
 </section>
 
-<section class="sec" style="padding-top:20px">
-<div class="wrap split">
-<h2 class="words rv">프로젝트 소개</h2>
-<div class="rv"><p>[이 프로젝트의 목표, 이고플랜컴이 맡은 일, 결과를 3~5문장으로 적어 주세요. 포트폴리오 입력표의 '프로젝트 설명' 칸 내용이 여기에 들어가요.]</p></div>
+<section class="sec" style="padding-top:24px">
+<div class="wrap pd-bs">
+<div class="glass rv"><span class="k"><b>01</b>BRIEF · 고객이 바란 점</span><p>[예) 좁은 공간에서도 오래 머무는 팝업]</p></div>
+<div class="glass rv"><span class="k"><b>02</b>SOLUTION · 우리의 해결 방법</span><p>[예) 한 방향 동선과 체험 존 3곳으로 구성]</p></div>
 </div>
 </section>
 
-<section class="sec" style="padding-top:0">
+<section class="sec" style="padding-top:24px">
 <div class="wrap">
-<div class="gallery">
-<div class="ph-slot rv" style="aspect-ratio:4/3">추가 사진 1</div>
-<div class="ph-slot rv" style="aspect-ratio:4/3">추가 사진 2</div>
-<div class="ph-slot rv" style="aspect-ratio:4/3">추가 사진 3</div>
-<div class="ph-slot rv" style="aspect-ratio:4/3">추가 사진 4</div>
+<div class="head rv"><span class="pill">From 3D to Real</span><h2 class="words">시안이 현장이 되기까지</h2></div>
+<p class="pd-hint rv">가운데 막대를 좌우로 밀어 3D 시안과 실제 현장을 비교해 보세요.</p>
+<div class="pd-cmps">
+<figure class="cmp rv" style="--x:50%">
+<div class="cmp-real"><div class="ph-slot">현장 사진 — 3D와 같은 각도 1</div></div>
+<div class="cmp-3d" id="p3dA"><img src="images/project01.jpg" alt="3D 시안 — 각도 1"></div>
+<span class="cmp-tag l">3D</span><span class="cmp-tag r">REAL</span>
+<span class="cmp-bar" aria-hidden="true"><i>⇆</i></span>
+<input type="range" min="0" max="100" value="50" aria-label="각도 1: 3D 시안과 현장 사진 비교 — 좌우로 움직여 보세요">
+</figure>
+<figure class="cmp rv" style="--x:50%">
+<div class="cmp-real"><div class="ph-slot">현장 사진 — 3D와 같은 각도 2</div></div>
+<div class="cmp-3d"><div class="ph-slot  alt3d">3D 시안 — 각도 2</div></div>
+<span class="cmp-tag l">3D</span><span class="cmp-tag r">REAL</span>
+<span class="cmp-bar" aria-hidden="true"><i>⇆</i></span>
+<input type="range" min="0" max="100" value="50" aria-label="각도 2: 3D 시안과 현장 사진 비교 — 좌우로 움직여 보세요">
+</figure>
 </div>
-<div class="pnav rv" style="margin-top:56px"><a href="portfolio.html">← 이전 프로젝트</a><a href="portfolio.html" style="color:#8C8C8C">목록</a><a href="portfolio.html">다음 프로젝트 →</a></div>
 </div>
 </section>
+
+<section class="sec" style="padding-top:24px">
+<div class="wrap">
+<div class="head rv"><span class="pill">3D Design</span><h2 class="words">3D 시안</h2></div>
+<div class="gallery">
+<figure class="pd-fig rv"><div class="tile" id="p3dB"><img src="images/project01.jpg" alt="3D 시안 전경"></div><figcaption>전경</figcaption></figure>
+<figure class="pd-fig rv"><div class="ph-slot">주요 공간 3D</div><figcaption>주요 공간</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:24px">
+<div class="wrap">
+<div class="head rv"><span class="pill">On Site</span><h2 class="words">현장의 디테일</h2></div>
+<div class="gallery">
+<figure class="pd-fig rv"><div class="ph-slot">디테일 사진 1</div><figcaption>디테일</figcaption></figure>
+<figure class="pd-fig rv"><div class="ph-slot">디테일 사진 2</div><figcaption>디테일</figcaption></figure>
+</div>
+<figure class="pd-fig rv" style="margin-top:12px"><div class="ph-slot  people">사람이 있는 현장 사진 1</div><figcaption>현장의 사람들</figcaption></figure>
+<div class="pnav rv" style="margin-top:56px"><a id="pPrev" href="portfolio.html">← 이전 프로젝트</a><a href="portfolio.html" style="color:#8C8C8C">목록</a><a id="pNext" href="portfolio.html">다음 프로젝트 →</a></div>
+</div>
+</section>
+
+<script>
+// 포트폴리오 카드에서 넘어오면 주소 끝 ?p=번호 로 어떤 프로젝트인지 알아요. 프로젝트를 늘리려면 아래 목록에 한 줄씩 추가하면 돼요.
+// render: 대표 사진이 3D 시안이면 true (3D 칸에도 같은 사진을 보여줘요)
+const PROJECTS = [
+  {t:'DUOMART<br>SEOUL', name:'듀오마트 서울 팝업스토어', cat:'팝업스토어', client:'듀오링고', agency:'대학내일', date:'2026.12', role:['공간 디자인','시공'], img:'project01.jpg', render:true},
+  {t:'SAMSUNG C-LAB<br>DEMODAY', name:'2026 SAMSUNG C-LAB STARTUP DEMODAY', cat:'행사', client:'SAMSUNG', agency:'[확인 필요]', date:'2026.11', role:['기획','운영','디자인','시공','시스템'], img:'project02.jpg'},
+  {t:'idHAIR<br>AWARDS', name:'2026 idHAIR AWARDS', cat:'행사', client:'idHAIR, NHR', agency:'[확인 필요]', date:'2026.12', role:['디자인','시공','시스템'], img:'project03.jpg', render:true},
+  {t:'KT<br>NAP NAP', name:'KT nap nap 신경 끌 자유', cat:'브랜드 체험', client:'KT', agency:'[확인 필요]', date:'2026.11', role:['디자인','시공','시스템'], img:'project04.jpg', render:true},
+  {t:'NATURE<br>CONFERENCE', name:'2026 Nature Conference : Autonomous Robotics', cat:'컨퍼런스', client:'Nature, KAIST', agency:'[확인 필요]', date:'2026.10', role:['기획','운영','디자인','시공','시스템'], img:'project05.jpg'},
+  {t:'GOOGLE STUDENT<br>AMBASSADOR', name:'2026 Google Student Ambassador', cat:'행사', client:'Google', agency:'[확인 필요]', date:'2026.07–12', role:['디자인','시공','시스템'], img:'project06.jpg'}
+];
+(() => {
+  const n = PROJECTS.length, i = Math.min(Math.max(parseInt(new URLSearchParams(location.search).get('p')) || 1, 1), n) - 1, P = PROJECTS[i];
+  const $ = id => document.getElementById(id), slot = t => '<div class="ph-slot">' + t + '</div>';
+  document.title = P.name + ' | 이고플랜컴';
+  $('pCat').textContent = P.cat; $('pTitle').innerHTML = P.t + '<em>.</em>'; $('pName').textContent = P.name;
+  $('pClient').textContent = P.client; $('pAgency').textContent = P.agency; $('pDate').textContent = P.date; $('pPlace').textContent = P.place || '[장소]';
+  $('pRole').innerHTML = P.role.map(r => '<span>' + r + '</span>').join('');
+  $('pHero').src = 'images/' + P.img; $('pHero').alt = P.name;
+  const r3d = P.render ? '<img src="images/' + P.img + '" alt="' + P.name + ' 3D 시안">' : '';
+  $('p3dA').innerHTML = r3d || slot('3D 시안 — 각도 1');
+  $('p3dB').innerHTML = r3d || slot('전경 3D');
+  $('pPrev').href = 'project.html?p=' + ((i - 1 + n) % n + 1); $('pNext').href = 'project.html?p=' + ((i + 1) % n + 1);
+})();
+</script>
+<script>
+// 3D ↔ 현장 비교: 막대를 밀거나(마우스·터치) 키보드 좌우 화살표로 움직여요.
+document.querySelectorAll('.cmp input').forEach(r => {
+  const f = r.closest('.cmp'), set = () => f.style.setProperty('--x', r.value + '%');
+  r.addEventListener('input', set); set();
+});
+</script>
 
 <section class="cta">
 <h2 class="rv">다음 행사,<br>기획부터 함께하세요</h2>
