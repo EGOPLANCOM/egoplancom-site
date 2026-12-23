@@ -44,6 +44,22 @@
   }, { passive: true });
   fillWords();
 
+  // 휴대폰: 상단바 오른쪽 메뉴 버튼을 누르면 메뉴가 아래로 펼쳐져요
+  {
+    const nv = document.getElementById('nav'), menu = nv && nv.querySelector('ul');
+    if (menu) {
+      menu.id = 'navMenu';
+      const tg = document.createElement('button');
+      tg.type = 'button'; tg.className = 'mtog'; tg.setAttribute('aria-controls', 'navMenu'); tg.innerHTML = '<span></span><span></span><span></span>';
+      const set = o => { nv.classList.toggle('open', o); tg.setAttribute('aria-expanded', o); tg.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); };
+      set(false); nv.appendChild(tg);
+      tg.addEventListener('click', () => set(!nv.classList.contains('open')));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+      document.addEventListener('click', e => { if (!nv.contains(e.target)) set(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    }
+  }
+
   // 포트폴리오: 분류 버튼을 누르면 그 분류만 보여요
   const fb = document.querySelectorAll('.filters button');
   fb.forEach(b => b.addEventListener('click', () => {

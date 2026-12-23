@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이고플랜컴 홈</title>
 <meta name="claude:search" content="이고플랜컴 홈페이지 두 번째 시안. 검은 배경에 흰 글씨, 주황 포인트 한 가지만 쓰는 차분한 행사 기획사 홈 화면으로, 떠 있는 둥근 상단바, 프로젝트 사진 묶음, 스크롤하면 나타나는 문구와 카드가 있습니다.">
@@ -63,6 +64,14 @@ body.intro-on{overflow:hidden}
 @keyframes navRing{to{--na:360deg}}
 @keyframes navSheen{0%{background-position:120% 0}60%,100%{background-position:-20% 0}}
 @media(max-width:760px){.nav ul{display:none}.nav{padding-left:18px;height:64px}.nav .logo{font-size:17px}.nav .btn{font-size:15px;padding-left:16px}.nav .btn i{width:34px;height:34px}}
+.mtog{display:none;place-content:center;gap:4px;width:44px;height:44px;margin-left:8px;padding:0;border-radius:50%;background:#141414;border:1px solid #262626;cursor:pointer;flex:none}
+.mtog span{display:block;width:16px;height:1.5px;background:#F2F2F2;border-radius:2px;transition:transform .3s,opacity .3s}
+.nav.open .mtog span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.nav.open .mtog span:nth-child(2){opacity:0}
+.nav.open .mtog span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.mtog:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:760px){.mtog{display:grid}.nav .btn{margin-left:auto}.nav.open ul{display:flex;flex-direction:column;gap:0;left:0;right:0;top:calc(100% + 8px);transform:none;padding:8px;background:rgba(14,14,14,.97);border:1px solid #262626;border-radius:20px;opacity:1;pointer-events:auto}.nav.open ul a{display:block;padding:14px 18px;border-radius:14px}.nav.open ul a.on{background:#141414}}
+@media(max-width:400px){.nav .btn{font-size:0;gap:0;padding:4px}}
 </style>
 <nav class="nav" id="nav" aria-label="주 메뉴">
 <a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGO<b>PLAN</b>COM</a>
@@ -101,17 +110,25 @@ fetch('intro.html').then(r => r.text()).then(t => {
 .hero .side p{margin:0 0 22px;text-wrap:balance;color:var(--mute);font-size:15px;line-height:1.7}
 .hero .scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;color:#5E5E5E}
 @media(max-width:860px){.hero .side p .one{white-space:normal}.hero h1{white-space:normal;width:auto;padding:0}.hero .txt{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:110px 22px 70px;margin-top:0;align-items:start;text-align:center}.hero h1{grid-column:1;grid-row:1}.hero .side{grid-column:1;grid-row:3;justify-self:center}}
-.bento{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px}
+.bento{display:block}
 .bento .col{display:grid;gap:12px;grid-auto-rows:1fr}
 .tile{position:relative;overflow:hidden;border-radius:18px;background:var(--card);border:1px solid var(--line);min-height:150px}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease}
 .tile:hover img{transform:scale(1.04)}
 .tile .cap{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 10px;border-radius:10px;background:rgba(5,5,5,.62);backdrop-filter:blur(8px)}
 .tile .cap::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
-.tile.big{min-height:clamp(420px,34vw,620px)}
+.tile.big{min-height:0;aspect-ratio:16/9;border-radius:24px}
 .tile.big img{opacity:0}.tile.big img.show{opacity:1}
+.rtitle{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:radial-gradient(60% 55% at 50% 50%,rgba(5,5,5,.5) 0%,rgba(5,5,5,.15) 70%,transparent 100%)}
+.rtitle .mask{grid-area:1/1;overflow:hidden;padding:.08em .12em .12em}
+.rtitle .mask i{display:block;font-style:normal;font-family:"Archivo",Pretendard,system-ui,sans-serif;font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(40px,8vw,150px);line-height:1;letter-spacing:-.01em;background:linear-gradient(100deg,#FFFFFF 0%,#FFFFFF 45%,#C9C9C9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 0 28px rgba(255,255,255,.18));transform:translateY(110%);animation:rtw 4.5s cubic-bezier(.7,0,.2,1) infinite backwards}
+.rtitle .mask:nth-child(2) i{animation-delay:1.5s}
+.rtitle .mask:nth-child(3) i{animation-delay:3s}
+.rtitle em{font-style:normal;-webkit-text-fill-color:var(--acc);color:var(--acc)}
+@keyframes rtw{0%{transform:translateY(110%)}7%,26%{transform:none}33%,100%{transform:translateY(-110%)}}
+@media (prefers-reduced-motion:reduce){.rtitle{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 .3em}.rtitle .mask i{transform:none;font-size:clamp(28px,5vw,90px)}}
 .tile.more{display:flex;align-items:flex-start;justify-content:flex-end;padding:14px;min-height:0}
-@media(max-width:760px){.bento{grid-template-columns:1fr}.tile.big{min-height:280px}.bento .col{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.tile.big{aspect-ratio:4/3}.bento .col{grid-template-columns:1fr 1fr}}
 </style>
 <header class="hero" id="top">
 <canvas id="orb" aria-hidden="true"></canvas>
@@ -126,19 +143,12 @@ fetch('intro.html').then(r => r.text()).then(t => {
 <section class="sec" style="padding-top:40px">
 <div class="wrap">
 <div class="bento rv">
-<div class="col">
-<div class="tile"><img src="images/project01.jpg" alt="듀오마트 서울 팝업스토어"><span class="cap">듀오마트 서울</span></div>
-<div class="tile"><img src="images/project04.jpg" alt="KT nap nap 브랜드 체험 공간"><span class="cap">KT nap nap</span></div>
-</div>
 <div class="tile big" id="rotator">
 <img class="show" src="images/project02.jpg" alt="2026 SAMSUNG C-LAB STARTUP DEMODAY 무대">
 <img src="images/project05.jpg" alt="2026 Nature Conference 현장">
 <img src="images/project06.jpg" alt="2026 Google Student Ambassador 포토존">
+<div class="rtitle" aria-label="PLAN. DIRECT. RUN."><span class="mask" aria-hidden="true"><i>PLAN.</i></span><span class="mask" aria-hidden="true"><i>DIRECT.</i></span><span class="mask" aria-hidden="true"><i>RUN<em>.</em></i></span></div>
 <span class="cap" id="rotcap">2026 SAMSUNG C-LAB STARTUP DEMODAY</span>
-</div>
-<div class="col">
-<a class="tile more" href="portfolio.html"><span class="btn d" style="font-size:14px">전체 보기 <i aria-hidden="true">↗</i></span></a>
-<div class="tile"><img src="images/project03.jpg" alt="2026 idHAIR AWARDS 무대 디자인"><span class="cap">2026 idHAIR AWARDS</span></div>
 </div>
 </div>
 </div>
@@ -382,6 +392,21 @@ fetch('intro.html').then(r => r.text()).then(t => {
   if (!reduce) setInterval(() => {
     imgs[k].classList.remove('show'); k = (k + 1) % imgs.length; imgs[k].classList.add('show'); cap.textContent = names[k];
   }, 3200);
+}
+// 휴대폰: 상단바 오른쪽 메뉴 버튼을 누르면 메뉴가 아래로 펼쳐져요
+{
+  const nv = document.getElementById('nav'), menu = nv && nv.querySelector('ul');
+  if (menu) {
+    menu.id = 'navMenu';
+    const tg = document.createElement('button');
+    tg.type = 'button'; tg.className = 'mtog'; tg.setAttribute('aria-controls', 'navMenu'); tg.innerHTML = '<span></span><span></span><span></span>';
+    const set = o => { nv.classList.toggle('open', o); tg.setAttribute('aria-expanded', o); tg.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); };
+    set(false); nv.appendChild(tg);
+    tg.addEventListener('click', () => set(!nv.classList.contains('open')));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', e => { if (!nv.contains(e.target)) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  }
 }
 // Our Services: 카드마다 로딩 → 체크, 빛이 선을 따라 내려가 ONE TEAM으로 모여요 (반복)
 {
