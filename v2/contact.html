@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이고플랜컴 문의하기</title>
+<meta name="claude:search" content="이고플랜컴 문의 화면. 회사명, 담당자, 연락처, 이메일, 프로젝트 유형, 일정, 문의 내용을 적는 검은 카드 폼과 전화·이메일·주소가 있습니다.">
+<meta name="description" content="기획부터 행사 진행, 결과 관리까지. 오프라인 행사·팝업스토어·브랜드 체험 공간 기획사 이고플랜컴">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="주 메뉴">
+<a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGO<b>PLAN</b>COM</a>
+<script>
+// 상단바 로고: 인트로와 같은 로고 모양(AI 파일)을 흰색 입체로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
+fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('navLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgW)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="service.html">Service</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="contact.html" class="on" aria-current="page">Contact</a></li>
+</ul>
+<a class="btn d" href="contact.html">프로젝트 문의 <i aria-hidden="true">↗</i></a>
+</nav>
+
+<header class="ph">
+<div class="ring" aria-hidden="true"><i></i></div>
+<div class="wrap">
+<span class="pill rv">Contact</span>
+<h1 class="rv">LET’S PLAN<br>TOGETHER<em>.</em></h1>
+<p class="lead rv">다음 행사, 기획부터 함께하세요. 아이디어 단계부터 편하게 문의해 주세요.</p>
+</div>
+</header>
+
+<section class="sec" style="padding-top:20px">
+<div class="wrap cgrid">
+<form class="cform glass rv" novalidate>
+<label>회사명 *<input id="f-company" name="company" type="text" autocomplete="organization" required></label>
+<label>담당자명 *<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+<label>연락처 *<input id="f-tel" name="tel" type="tel" autocomplete="tel" required></label>
+<label>이메일 *<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+<label>프로젝트 유형<select id="f-type" name="type"><option>선택해 주세요</option><option>행사</option><option>팝업스토어</option><option>컨퍼런스</option><option>전시</option><option>브랜드 체험</option><option>기타</option></select></label>
+<label>예상 일정<input id="f-when" name="when" type="text" placeholder="예) 2027년 5월 중"></label>
+<label class="full">예산 범위<select id="f-budget" name="budget"><option>선택해 주세요</option><option>3,000만원 이하</option><option>3,000만 ~ 5,000만원</option><option>5,000만 ~ 1억원</option><option>1억원 이상</option></select></label>
+<label class="full">문의 내용 *<textarea id="f-msg" name="msg" placeholder="행사 목적, 규모, 장소 등 알고 계신 내용을 적어 주세요." required></textarea></label>
+<label class="full">첨부 파일<input id="f-file" name="files" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.hwp,.xls,.xlsx,.zip,.jpg,.jpeg,.png"><small class="hint">기획안, 도면, 참고 이미지 등을 올려 주세요. 여러 개를 함께 고를 수 있어요.</small></label>
+<label class="full chk"><input id="f-agree" name="agree" type="checkbox" required>개인정보 수집 및 이용에 동의합니다. (필수)</label>
+<div class="send"><button class="btn w" type="submit"><i aria-hidden="true">↗</i>문의 보내기</button></div>
+<p class="done" role="status"></p>
+</form>
+<dl class="cinfo">
+<div class="glass rv"><dt>TEL</dt><dd>02-2662-9218</dd></div>
+<div class="glass rv"><dt>E-MAIL</dt><dd>master@egoplancom.com</dd></div>
+<div class="glass rv"><dt>ADDRESS</dt><dd>서울시 강서구 마곡중앙로 161-8<small>두산더랜드파크 B동 1102·1103호</small></dd></div>
+<div class="ph-slot rv map"><iframe src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%99%EB%A1%9C%20161-8&hl=ko&z=16&output=embed" title="이고플랜컴 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="btn d maplink" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%99%EB%A1%9C%20161-8" target="_blank" rel="noopener">네이버 지도에서 보기 <i aria-hidden="true">↗</i></a></div>
+</dl>
+</div>
+</section>
+
+
+<footer>
+<div class="wrap">
+<div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGO<span style="color:var(--acc)">PLAN</span>COM</div>
+<div>주식회사 이고플랜컴 · 사업자등록번호 175-86-00201</div>
+<div>서울시 강서구 마곡중앙로 161-8, 두산더랜드파크 B동 1102·1103호</div>
+<div>02-2662-9218 · master@egoplancom.com</div></div>
+<div><b>FAMILY SITE</b><br><a href="https://egospacelab.com">EGOSPACELAB ↗</a><div style="margin-top:20px">© 2026 EGOPLANCOM. All rights reserved.</div></div>
+</div>
+</footer>
+
+<script>
+// 푸터 로고: 상단바와 같은 흰색 입체 로고로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
+fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('footLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgF)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이고플랜컴 회사소개</title>
+<meta name="claude:search" content="이고플랜컴 회사소개 화면. 검은 배경에 넓고 굵은 흰 제목, 회사 소개, 숫자로 보는 경력, 연혁, 고객사, 계열사 이고스페이스랩 소개가 있습니다.">
+<meta name="description" content="기획부터 행사 진행, 결과 관리까지. 오프라인 행사·팝업스토어·브랜드 체험 공간 기획사 이고플랜컴">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="주 메뉴">
+<a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGO<b>PLAN</b>COM</a>
+<script>
+// 상단바 로고: 인트로와 같은 로고 모양(AI 파일)을 흰색 입체로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
+fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('navLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgW)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html" class="on" aria-current="page">About</a></li>
+<li><a href="service.html">Service</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+<a class="btn d" href="contact.html">프로젝트 문의 <i aria-hidden="true">↗</i></a>
+</nav>
+
+<header class="ph">
+<div class="ring" aria-hidden="true"><i></i></div>
+<div class="wrap">
+<span class="pill rv">About Us</span>
+<h1 class="rv">WE PLAN<br>THE MOMENT<em>.</em></h1>
+<p class="lead rv">이고플랜컴은 오프라인 행사, 팝업스토어, 브랜드 체험 공간을 기획부터 결과 관리까지 맡는 행사 기획사입니다.</p>
+</div>
+</header>
+
+<section class="sec" style="padding-top:40px">
+<div class="wrap split">
+<h2 class="words rv">아이디어가 현실이 되고, 공간이 경험이 되는 순간</h2>
+<div class="rv">
+<p>[회사 소개 2~3문단: 어떤 회사인지, 어떻게 일하는지, 다른 회사와 무엇이 다른지를 적어 주세요.]</p>
+<p>이고플랜컴은 기획부터 제작, 현장 운영까지 직접 실현합니다.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<div class="wrap">
+<div class="ph-slot rv">팀 사진 · 사무실 · 현장 사진</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<div class="wrap">
+<div class="nums">
+<div class="num rv"><b data-count="20">0<small>+</small></b><span>YEARS · 경력</span></div>
+<div class="num rv"><b data-count="200">0<small>+</small></b><span>PROJECTS · 프로젝트</span></div>
+<div class="num rv"><b data-count="100">0<small>+</small></b><span>CLIENTS · 클라이언트</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+<div class="wrap">
+<div class="head rv"><span class="pill">History</span><h2 class="words">걸어온 길</h2></div>
+<div class="hist rv">
+<div><b>[2026]</b><span>[주요 프로젝트 · 수상 · 회사 소식]</span></div>
+<div><b>[2025]</b><span>[주요 프로젝트 · 수상 · 회사 소식]</span></div>
+<div><b>[2024]</b><span>[주요 프로젝트 · 수상 · 회사 소식]</span></div>
+<div><b>[설립]</b><span>주식회사 이고플랜컴 설립</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+<div class="wrap">
+<div class="head rv"><span class="pill">Clients</span><h2 class="words">함께한 고객사</h2></div>
+<div class="logos">
+<div class="glass rv">고객사 로고</div><div class="glass rv">고객사 로고</div><div class="glass rv">고객사 로고</div><div class="glass rv">고객사 로고</div><div class="glass rv">고객사 로고</div><div class="glass rv">고객사 로고</div><div class="glass rv">고객사 로고</div><div class="glass rv">고객사 로고</div><div class="glass rv">고객사 로고</div><div class="glass rv">고객사 로고</div>
+</div>
+<p class="rv" style="text-align:center;color:#6A6A6A;font-size:14px;margin-top:20px">※ 고객사 로고는 공개 동의를 받은 곳만 넣어 주세요.</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+<div class="wrap">
+<div class="head rv"><span class="pill">Family Company</span></div>
+<div class="glass family rv">
+<div><h3>EGOSPACELAB</h3>
+<p>공간 디자인과 시공을 맡는 계열사입니다. 이고플랜컴이 행사 전체를 기획하고 운영한다면, 이고스페이스랩은 그 무대가 되는 공간을 디자인하고 만듭니다.</p></div>
+<a class="btn w" href="https://egospacelab.com"><i aria-hidden="true">↗</i>이고스페이스랩 사이트</a>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<h2 class="rv">다음 행사,<br>기획부터 함께하세요</h2>
+<p class="rv">아이디어 단계부터 편하게 문의해 주세요.</p>
+<a class="orbtn rv" href="contact.html"><span>Let’s Plan<br>Together</span></a>
+</section>
+
+<footer>
+<div class="wrap">
+<div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGO<span style="color:var(--acc)">PLAN</span>COM</div>
+<div>주식회사 이고플랜컴 · 사업자등록번호 175-86-00201</div>
+<div>서울시 강서구 마곡중앙로 161-8, 두산더랜드파크 B동 1102·1103호</div>
+<div>02-2662-9218 · master@egoplancom.com</div></div>
+<div><b>FAMILY SITE</b><br><a href="https://egospacelab.com">EGOSPACELAB ↗</a><div style="margin-top:20px">© 2026 EGOPLANCOM. All rights reserved.</div></div>
+</div>
+</footer>
+
+<script>
+// 푸터 로고: 상단바와 같은 흰색 입체 로고로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
+fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('footLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgF)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이고플랜컴 서비스</title>
+<meta name="claude:search" content="이고플랜컴 서비스 화면. 기획, 디자인, 시공, 행사 진행, 결과 관리 다섯 단계를 검은 카드로 설명하고, 행사·팝업스토어·컨퍼런스·브랜드 체험 분야를 사진 카드로 보여줍니다.">
+<meta name="description" content="기획부터 행사 진행, 결과 관리까지. 오프라인 행사·팝업스토어·브랜드 체험 공간 기획사 이고플랜컴">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="주 메뉴">
+<a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGO<b>PLAN</b>COM</a>
+<script>
+// 상단바 로고: 인트로와 같은 로고 모양(AI 파일)을 흰색 입체로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
+fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('navLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgW)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="service.html" class="on" aria-current="page">Service</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+<a class="btn d" href="contact.html">프로젝트 문의 <i aria-hidden="true">↗</i></a>
+</nav>
+
+<header class="ph">
+<div class="ring" aria-hidden="true"><i></i></div>
+<div class="wrap">
+<span class="pill rv">Our Services</span>
+<h1 class="rv">PLAN.<br>DIRECT.<br>RUN<em>.</em></h1>
+<p class="lead rv">기획하고, 연출하고, 운영합니다. 행사가 끝난 뒤 결과 관리까지 한 팀이 맡습니다.</p>
+</div>
+</header>
+
+<section class="sec" style="padding-top:20px">
+<div class="wrap">
+<div class="head rv"><span class="pill">Process</span><h2 class="words">기획부터 결과 관리까지, 다섯 단계</h2></div>
+<div class="svc">
+<div class="row glass rv"><div class="no">01</div><div><h3>기획</h3><span class="en">PLANNING</span></div><div><p>행사의 목표와 대상에 맞춰 콘셉트와 프로그램을 설계합니다.</p><ul><li>콘셉트 제안</li><li>프로그램 구성</li><li>예산·일정 계획</li></ul></div></div>
+<div class="row glass rv"><div class="no">02</div><div><h3>디자인</h3><span class="en">DESIGN</span></div><div><p>공간, 그래픽, 무대 연출을 하나의 경험으로 디자인합니다.</p><ul><li>공간 디자인</li><li>그래픽</li><li>무대·영상 연출</li></ul></div></div>
+<div class="row glass rv"><div class="no">03</div><div><h3>시공</h3><span class="en">BUILD</span></div><div><p>부스, 팝업, 무대를 직접 제작하고 설치합니다.</p><ul><li>제작물 제작</li><li>설치·철거</li><li>현장 감리</li></ul></div></div>
+<div class="row glass rv"><div class="no">04</div><div><h3>행사 진행</h3><span class="en">OPERATION</span></div><div><p>현장 운영과 진행, 장비와 인력을 책임지고 이끕니다.</p><ul><li>현장 총괄</li><li>영상·음향·조명 운영</li><li>인력 관리</li></ul></div></div>
+<div class="row glass rv"><div class="no">05</div><div><h3>결과 관리</h3><span class="en">REPORT</span></div><div><p>행사가 끝난 뒤 결과를 정리하고 다음 행사로 이어지게 합니다.</p><ul><li>결과 보고서</li><li>현장 기록 사진·영상</li><li>정산</li></ul></div></div>
+</div>
+<p class="rv" style="text-align:center;color:#6A6A6A;font-size:14px;margin-top:20px">※ 단계별 세부 업무는 예시예요. 실제 업무에 맞게 고쳐 주세요.</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+<div class="wrap">
+<div class="head rv"><span class="pill">What We Do</span><h2 class="words">이런 프로젝트를 만듭니다</h2></div>
+<div class="cats">
+<a class="cat rv" href="portfolio.html"><div class="tile"><img src="images/project02.jpg" alt="2026 SAMSUNG C-LAB STARTUP DEMODAY 무대" loading="lazy"></div><h3>행사</h3><p>기업 행사, 런칭 쇼, 시상식</p></a>
+<a class="cat rv" href="portfolio.html"><div class="tile"><img src="images/project01.jpg" alt="듀오마트 서울 팝업스토어" loading="lazy"></div><h3>팝업스토어</h3><p>브랜드 팝업, 기간 한정 매장</p></a>
+<a class="cat rv" href="portfolio.html"><div class="tile"><img src="images/project05.jpg" alt="2026 Nature Conference 현장" loading="lazy"></div><h3>컨퍼런스</h3><p>국제 학회, 포럼, 세미나</p></a>
+<a class="cat rv" href="portfolio.html"><div class="tile"><img src="images/project04.jpg" alt="KT nap nap 브랜드 체험 공간" loading="lazy"></div><h3>브랜드 체험</h3><p>체험 공간, 인터랙티브 콘텐츠</p></a>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap"><p class="oneline rv">ONE PLAN.<br>ONE TEAM.<br>ONE STAGE.</p></div>
+</section>
+
+<section class="cta">
+<h2 class="rv">다음 행사,<br>기획부터 함께하세요</h2>
+<p class="rv">아이디어 단계부터 편하게 문의해 주세요.</p>
+<a class="orbtn rv" href="contact.html"><span>Let’s Plan<br>Together</span></a>
+</section>
+
+<footer>
+<div class="wrap">
+<div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGO<span style="color:var(--acc)">PLAN</span>COM</div>
+<div>주식회사 이고플랜컴 · 사업자등록번호 175-86-00201</div>
+<div>서울시 강서구 마곡중앙로 161-8, 두산더랜드파크 B동 1102·1103호</div>
+<div>02-2662-9218 · master@egoplancom.com</div></div>
+<div><b>FAMILY SITE</b><br><a href="https://egospacelab.com">EGOSPACELAB ↗</a><div style="margin-top:20px">© 2026 EGOPLANCOM. All rights reserved.</div></div>
+</div>
+</footer>
+
+<script>
+// 푸터 로고: 상단바와 같은 흰색 입체 로고로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
+fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('footLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgF)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<script src="site.js"></script>
+</body>
+</html>
