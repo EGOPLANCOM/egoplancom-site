@@ -20,7 +20,9 @@
       const y = +(m[4] || m[1]), mo = +(m[5] || m[2]), da = +(m[6] || (m[5] ? 0 : m[3]) || 0);
       return y * 10000 + mo * 100 + da;
     };
-    const list = all.filter(p => p.published !== false).map((p, i) => [p, i]).sort((a, b) => key(b[0].date) - key(a[0].date) || a[1] - b[1]).map(x => x[0]);
+    const isOn = p => p.show ? p.show !== '비공개' : p.published !== false;
+    const isHome = p => p.show ? p.show === '홈+포트폴리오' : p.home !== false;
+    const list = all.filter(isOn).map((p, i) => [p, i]).sort((a, b) => key(b[0].date) - key(a[0].date) || a[1] - b[1]).map(x => x[0]);
     if (grid && document.querySelector('.filters')) {               // 포트폴리오 목록
       grid.innerHTML = list.map((p, i) => card(p, i, true)).join('');
       const cats = CAT_ORDER.filter(c => list.some(p => p.category === c)).concat([...new Set(list.map(p => p.category))].filter(c => c && !CAT_ORDER.includes(c)));
@@ -34,7 +36,7 @@
         const empty = document.querySelector('.empty'); if (empty) empty.style.display = shown ? 'none' : 'block';
       });
     } else if (grid) {                                                 // 홈: '홈 노출' 체크한 것 중 앞에서 6개
-      const home = list.map((p, i) => [p, i]).filter(([p]) => p.home !== false).slice(0, 6);
+      const home = list.map((p, i) => [p, i]).filter(([p]) => isHome(p)).slice(0, 6);
       if (home.length) grid.innerHTML = home.map(([p, i]) => card(p, i, false)).join('');
     }
     if (detail && list.length) {                                       // 상세 화면

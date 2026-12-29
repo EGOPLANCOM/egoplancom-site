@@ -12,18 +12,16 @@ content:
     list:
       collapsible:
         collapsed: true
-        summary: "{fields.date}  ·  {fields.name}  ·  {fields.category}"
+        summary: "[{fields.show}]  {fields.date}  ·  {fields.name}"
     fields:
-      - name: published
-        label: 사이트에 공개
-        type: boolean
-        default: false
-        description: "고객사·인물 사진 **공개 동의를 확인한 뒤** 체크해 주세요. 체크하지 않으면 사이트에 나오지 않아요."
-      - name: home
-        label: 홈 화면에도 노출
-        type: boolean
-        default: true
-        description: 홈에는 체크한 프로젝트 중 위에서부터 6개가 나와요.
+      - name: show
+        label: 노출
+        type: select
+        required: true
+        default: 비공개
+        options:
+          values: [홈+포트폴리오, 포트폴리오만, 비공개]
+        description: "고객사·인물 사진 **공개 동의를 확인한 뒤** 바꿔 주세요. 홈에는 '홈+포트폴리오' 중 최신 6개가 나와요."
       - name: name
         label: 프로젝트명
         type: string

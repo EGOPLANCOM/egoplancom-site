@@ -1,7 +1,6 @@
 [
   {
-    "published": true,
-    "home": true,
+    "show": "홈+포트폴리오",
     "name": "듀오마트 서울",
     "title_en": "DUOMART\nSEOUL",
     "category": "팝업스토어",
@@ -20,8 +19,7 @@
     "show_site": true
   },
   {
-    "published": true,
-    "home": true,
+    "show": "홈+포트폴리오",
     "name": "2026 SAMSUNG C-LAB STARTUP DEMODAY",
     "title_en": "SAMSUNG C-LAB\nDEMODAY",
     "category": "행사",
@@ -41,8 +39,7 @@
     "show_site": true
   },
   {
-    "published": true,
-    "home": true,
+    "show": "홈+포트폴리오",
     "name": "2026 idHAIR AWARDS",
     "title_en": "idHAIR\nAWARDS",
     "category": "행사",
@@ -60,8 +57,7 @@
     "show_site": true
   },
   {
-    "published": true,
-    "home": true,
+    "show": "홈+포트폴리오",
     "name": "KT nap nap 신경 끌 자유",
     "title_en": "KT\nNAP NAP",
     "category": "브랜드 체험",
@@ -79,8 +75,7 @@
     "show_site": true
   },
   {
-    "published": true,
-    "home": true,
+    "show": "홈+포트폴리오",
     "name": "2026 Nature Conference : Autonomous Robotics",
     "title_en": "NATURE\nCONFERENCE",
     "category": "컨퍼런스",
@@ -100,8 +95,7 @@
     "show_site": true
   },
   {
-    "published": true,
-    "home": true,
+    "show": "홈+포트폴리오",
     "name": "2026 Google Student Ambassador",
     "title_en": "GOOGLE STUDENT\nAMBASSADOR",
     "category": "행사",
