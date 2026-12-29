@@ -7,17 +7,17 @@
     "category": "팝업스토어",
     "client": "대학내일 익피4팀",
     "date": "2026.12",
+    "place": "잠실 롯데월드몰 지하 1층",
     "role": [
       "공간 디자인",
       "시공"
     ],
     "cover": "images/project01.jpg",
     "cover_is_3d": true,
-    "real_angle1": "images/project01-real-1.jpg",
     "show_compare": true,
+    "real_angle1": "images/project01-real-1.jpg",
     "show_render": true,
-    "show_site": true,
-    "site_photos": []
+    "show_site": true
   },
   {
     "published": true,
@@ -38,8 +38,7 @@
     "cover_is_3d": false,
     "show_compare": true,
     "show_render": true,
-    "show_site": true,
-    "site_photos": []
+    "show_site": true
   },
   {
     "published": true,
@@ -58,8 +57,7 @@
     "cover_is_3d": true,
     "show_compare": true,
     "show_render": true,
-    "show_site": true,
-    "site_photos": []
+    "show_site": true
   },
   {
     "published": true,
@@ -78,8 +76,7 @@
     "cover_is_3d": true,
     "show_compare": true,
     "show_render": true,
-    "show_site": true,
-    "site_photos": []
+    "show_site": true
   },
   {
     "published": true,
@@ -100,8 +97,7 @@
     "cover_is_3d": false,
     "show_compare": true,
     "show_render": true,
-    "show_site": true,
-    "site_photos": []
+    "show_site": true
   },
   {
     "published": true,
@@ -120,7 +116,6 @@
     "cover_is_3d": false,
     "show_compare": true,
     "show_render": true,
-    "show_site": true,
-    "site_photos": []
+    "show_site": true
   }
 ]
