@@ -2,11 +2,10 @@
   {
     "published": true,
     "home": true,
-    "title_en": "DUOMART\nSEOUL",
     "name": "듀오마트 서울",
+    "title_en": "DUOMART\nSEOUL",
     "category": "팝업스토어",
-    "client": "듀오링고",
-    "agency": "대학내일",
+    "client": "대학내일 익피4팀",
     "date": "2026.12",
     "role": [
       "공간 디자인",
@@ -14,24 +13,15 @@
     ],
     "cover": "images/project01.jpg",
     "cover_is_3d": true,
-    "place": "",
-    "render_angle1": "",
-    "real_angle1": "images/project01-real-1.jpg",
-    "render_angle2": "",
-    "real_angle2": "",
-    "render_main": "",
-    "render_space": "",
-    "details": [],
-    "people": ""
+    "real_angle1": "images/project01-real-1.jpg"
   },
   {
     "published": true,
     "home": true,
-    "title_en": "SAMSUNG C-LAB\nDEMODAY",
     "name": "2026 SAMSUNG C-LAB STARTUP DEMODAY",
+    "title_en": "SAMSUNG C-LAB\nDEMODAY",
     "category": "행사",
     "client": "SAMSUNG",
-    "agency": "",
     "date": "2026.11",
     "role": [
       "기획",
@@ -41,25 +31,15 @@
       "시스템"
     ],
     "cover": "images/project02.jpg",
-    "cover_is_3d": false,
-    "place": "",
-    "render_angle1": "",
-    "real_angle1": "",
-    "render_angle2": "",
-    "real_angle2": "",
-    "render_main": "",
-    "render_space": "",
-    "details": [],
-    "people": ""
+    "cover_is_3d": false
   },
   {
     "published": true,
     "home": true,
-    "title_en": "idHAIR\nAWARDS",
     "name": "2026 idHAIR AWARDS",
+    "title_en": "idHAIR\nAWARDS",
     "category": "행사",
     "client": "idHAIR, NHR",
-    "agency": "",
     "date": "2026.12",
     "role": [
       "디자인",
@@ -67,25 +47,15 @@
       "시스템"
     ],
     "cover": "images/project03.jpg",
-    "cover_is_3d": true,
-    "place": "",
-    "render_angle1": "",
-    "real_angle1": "",
-    "render_angle2": "",
-    "real_angle2": "",
-    "render_main": "",
-    "render_space": "",
-    "details": [],
-    "people": ""
+    "cover_is_3d": true
   },
   {
     "published": true,
     "home": true,
-    "title_en": "KT\nNAP NAP",
     "name": "KT nap nap 신경 끌 자유",
+    "title_en": "KT\nNAP NAP",
     "category": "브랜드 체험",
     "client": "KT",
-    "agency": "",
     "date": "2026.11",
     "role": [
       "디자인",
@@ -93,25 +63,15 @@
       "시스템"
     ],
     "cover": "images/project04.jpg",
-    "cover_is_3d": true,
-    "place": "",
-    "render_angle1": "",
-    "real_angle1": "",
-    "render_angle2": "",
-    "real_angle2": "",
-    "render_main": "",
-    "render_space": "",
-    "details": [],
-    "people": ""
+    "cover_is_3d": true
   },
   {
     "published": true,
     "home": true,
-    "title_en": "NATURE\nCONFERENCE",
     "name": "2026 Nature Conference : Autonomous Robotics",
+    "title_en": "NATURE\nCONFERENCE",
     "category": "컨퍼런스",
     "client": "Nature, KAIST",
-    "agency": "",
     "date": "2026.10",
     "role": [
       "기획",
@@ -121,25 +81,15 @@
       "시스템"
     ],
     "cover": "images/project05.jpg",
-    "cover_is_3d": false,
-    "place": "",
-    "render_angle1": "",
-    "real_angle1": "",
-    "render_angle2": "",
-    "real_angle2": "",
-    "render_main": "",
-    "render_space": "",
-    "details": [],
-    "people": ""
+    "cover_is_3d": false
   },
   {
     "published": true,
     "home": true,
-    "title_en": "GOOGLE STUDENT\nAMBASSADOR",
     "name": "2026 Google Student Ambassador",
+    "title_en": "GOOGLE STUDENT\nAMBASSADOR",
     "category": "행사",
     "client": "Google",
-    "agency": "",
     "date": "2026.07–12",
     "role": [
       "디자인",
@@ -147,15 +97,6 @@
       "시스템"
     ],
     "cover": "images/project06.jpg",
-    "cover_is_3d": false,
-    "place": "",
-    "render_angle1": "",
-    "real_angle1": "",
-    "render_angle2": "",
-    "real_angle2": "",
-    "render_main": "",
-    "render_space": "",
-    "details": [],
-    "people": ""
+    "cover_is_3d": false
   }
 ]
