@@ -13,7 +13,14 @@
   const grid = document.querySelector('.works');
   const detail = document.getElementById('pTitle');
   if (grid || detail) get('data/portfolio.json').then(all => {
-    const list = all.filter(p => p.published !== false);
+    // 날짜 최신순으로 자동 정렬 (기간이면 끝나는 날 기준, 날짜가 없으면 맨 뒤)
+    const key = d => {
+      const m = String(d || '').match(/(\d{4})\.(\d{1,2})(?:\.(\d{1,2}))?(?:\s*[~–\-]\s*(?:(\d{4})\.)?(\d{1,2})(?:\.(\d{1,2}))?)?/);
+      if (!m) return -1;
+      const y = +(m[4] || m[1]), mo = +(m[5] || m[2]), da = +(m[6] || (m[5] ? 0 : m[3]) || 0);
+      return y * 10000 + mo * 100 + da;
+    };
+    const list = all.filter(p => p.published !== false).map((p, i) => [p, i]).sort((a, b) => key(b[0].date) - key(a[0].date) || a[1] - b[1]).map(x => x[0]);
     if (grid && document.querySelector('.filters')) {               // 포트폴리오 목록
       grid.innerHTML = list.map((p, i) => card(p, i, true)).join('');
       const cats = CAT_ORDER.filter(c => list.some(p => p.category === c)).concat([...new Set(list.map(p => p.category))].filter(c => c && !CAT_ORDER.includes(c)));
