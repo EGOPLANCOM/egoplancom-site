@@ -4,107 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이고플랜컴 프로젝트 상세</title>
-<meta name="description" content="이고플랜컴 프로젝트 상세">
-<meta property="og:title" content="이고플랜컴 프로젝트 상세">
-<meta property="og:description" content="이고플랜컴 프로젝트 상세">
-<meta property="og:type" content="website">
+<meta name="claude:search" content="이고플랜컴 포트폴리오 상세 화면 견본. 프로젝트명과 고객사·대행사·날짜·장소·담당 업무, 3D 시안과 같은 각도 현장 사진을 밀어서 비교하는 화면, 디테일·사람 사진이 차례로 나옵니다.">
+<meta name="description" content="기획부터 행사 진행, 결과 관리까지. 오프라인 행사·팝업스토어·브랜드 체험 공간 기획사 이고플랜컴">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<style>
-body{margin:0;background:#0D0D0F}
-a{color:#F4F1EA}a:hover{color:#FF5A1F}
-@keyframes rise{from{opacity:0;transform:translateY(40px)}}
-.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-@media (prefers-reduced-motion: reduce){.rise{animation:none}}
-*{box-sizing:border-box}
-img{max-width:100%;display:block}
-[data-picture-slot]{overflow:hidden}
-[data-picture-slot] img{width:100%;height:100%;object-fit:cover}
-@media (max-width: 760px){
-  header nav{gap:18px !important;font-size:13px !important;order:3;width:100%;justify-content:space-between}
-  header > div{height:auto !important;padding-top:16px !important;padding-bottom:14px !important}
-  section, footer > div, footer{padding-left:20px !important;padding-right:20px !important}
-  [style*="grid-template-columns: 140px"]{grid-template-columns:1fr !important;gap:12px !important}
-  [style*="grid-template-columns: 160px"]{grid-template-columns:1fr !important;gap:8px !important}
-  form{padding:28px !important}
-  header > div > a:last-child{display:none !important}
-  #top{padding-top:210px !important;padding-bottom:80px !important}
-  .spin{width:150px !important;height:150px !important;top:36px !important;right:20px !important}
-  .breathe-solo{width:76px !important;height:76px !important;top:73px !important;right:57px !important}
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div style="font-family: Pretendard, system-ui, sans-serif; background: #0D0D0F; color: #F4F1EA; min-height: 100vh; overflow: hidden; word-break: keep-all">
-
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(13,13,15,0.88); border-bottom: 1px solid #26262B">
-<div style="max-width: 1280px; margin: 0 auto; padding: 0 40px; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
-<a href="index.html" style="text-decoration: none; font-weight: 900; font-size: 22px; letter-spacing: 0.02em">EGO<span style="color: #FF5A1F">PLAN</span>COM</a>
-<nav aria-label="주 메뉴" style="display: flex; gap: 36px; flex-wrap: wrap; font-size: 15px; font-weight: 700; letter-spacing: 0.08em">
-<a href="index.html" style="text-decoration: none">HOME</a>
-<a href="about.html" style="text-decoration: none">ABOUT</a>
-<a href="service.html" style="text-decoration: none">SERVICE</a>
-<a href="portfolio.html" style="text-decoration: none; color: #FF5A1F">PORTFOLIO</a>
-<a href="contact.html" style="text-decoration: none">CONTACT</a>
+<nav class="nav" id="nav" aria-label="주 메뉴">
+<a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGOPLANCOM</a>
+<script>
+// 상단바 로고: 이미지 대신 EGOPLANCOM 글자로 보여줘요.
+false && fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('navLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgW)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="service.html">Service</a></li>
+<li><a href="portfolio.html" class="on" aria-current="page">Portfolio</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+<a class="btn d" href="contact.html">프로젝트 문의 <i aria-hidden="true">↗</i></a>
 </nav>
-<a href="contact.html" style="text-decoration: none; background: #FF5A1F; color: #0D0D0F; font-weight: 800; font-size: 15px; padding: 13px 24px; border-radius: 999px">프로젝트 문의</a>
+<header class="ph pd-head">
+<div class="wrap">
+<a class="btn d rv" href="portfolio.html" style="margin-bottom:36px">포트폴리오 목록 <i aria-hidden="true">←</i></a>
+<div class="rv pd-tags"><span class="pill" id="pCat">팝업스토어</span></div>
+<h1 class="rv" id="pTitle">DUOMART<br>SEOUL<em>.</em></h1>
+<p class="lead rv" id="pName">듀오마트 서울 팝업스토어</p>
+<dl class="pd-meta rv">
+<div><dt>CLIENT</dt><dd id="pClient">듀오링고</dd></div>
+<div><dt>DATE</dt><dd id="pDate">2026.12</dd></div>
+<div><dt>PLACE</dt><dd id="pPlace">[장소]</dd></div>
+<div class="wide"><dt>WHAT WE DID</dt><dd class="chips" id="pRole"><span>공간 디자인</span><span>시공</span></dd></div>
+</dl>
 </div>
 </header>
-<section style="max-width: 1280px; margin: 0 auto; padding: 80px 40px 64px">
-<a href="portfolio.html" style="text-decoration: none; font-size: 15px; font-weight: 700; color: #B9B6AE">← 포트폴리오 목록</a>
-<div style="margin-top: 48px; display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; font-weight: 700"><span style="background: #FF5A1F; color: #0D0D0F; padding: 6px 14px; border-radius: 999px">[분류]</span><span style="border: 1px solid #F4F1EA; padding: 5px 13px; border-radius: 999px">[담당 범위]</span></div>
-<h1 class="rise" style="margin: 28px 0 0; font-size: clamp(44px, 6.4vw, 96px); line-height: 1; font-weight: 900; letter-spacing: -0.03em">[프로젝트명]</h1>
-</section>
 
-<div style="max-width: 1360px; margin: 0 auto; padding: 0 40px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 8; border-radius: 24px; background: #1B1B20; display: flex; align-items: center; justify-content: center; color: #6E6B65; font-size: 16px">대표 사진 · 영상</div>
-</div>
-
-<section style="max-width: 1280px; margin: 0 auto; padding: 96px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 64px">
-<dl style="margin: 0; display: grid; grid-template-columns: 96px 1fr; row-gap: 20px; column-gap: 16px; font-size: 17px; align-content: start">
-<dt style="color: #8E8A82; font-weight: 700">CLIENT</dt><dd style="margin: 0">[고객사]</dd>
-<dt style="color: #8E8A82; font-weight: 700">DATE</dt><dd style="margin: 0">[0000.00.00 ~ 00.00]</dd>
-<dt style="color: #8E8A82; font-weight: 700">PLACE</dt><dd style="margin: 0">[장소]</dd>
-<dt style="color: #8E8A82; font-weight: 700">ROLE</dt><dd style="margin: 0">[기획 · 디자인 · 시공 · 운영]</dd>
-</dl>
-<div>
-<h2 style="margin: 0 0 20px; font-size: 32px; font-weight: 900">프로젝트 소개</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #D9D6CF">[이 프로젝트의 목표, 이고플랜컴이 맡은 일, 결과를 3~5문장으로 적어 주세요.]</p>
+<section class="sec" style="padding-top:0">
+<div class="wrap">
+<div class="tile hero-img rv"><img id="pHero" src="images/project01.jpg" alt="듀오마트 서울 팝업스토어 3D 전경"></div>
 </div>
 </section>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 0 40px 120px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #1B1B20; display: flex; align-items: center; justify-content: center; color: #6E6B65; font-size: 15px">추가 사진 1</div>
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #1B1B20; display: flex; align-items: center; justify-content: center; color: #6E6B65; font-size: 15px">추가 사진 2</div>
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #1B1B20; display: flex; align-items: center; justify-content: center; color: #6E6B65; font-size: 15px">추가 사진 3</div>
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #1B1B20; display: flex; align-items: center; justify-content: center; color: #6E6B65; font-size: 15px">추가 사진 4</div>
+<section class="sec" style="padding-top:24px" hidden>
+<div class="wrap pd-bs">
+<div class="glass rv"><span class="k"><b>01</b>BRIEF · 고객이 바란 점</span><p>[예) 좁은 공간에서도 오래 머무는 팝업]</p></div>
+<div class="glass rv"><span class="k"><b>02</b>SOLUTION · 우리의 해결 방법</span><p>[예) 한 방향 동선과 체험 존 3곳으로 구성]</p></div>
 </div>
 </section>
 
-<section style="border-top: 1px solid #26262B">
-<div style="max-width: 1280px; margin: 0 auto; padding: 56px 40px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 18px; font-weight: 800">
-<a href="project.html" style="text-decoration: none">← 이전 프로젝트</a>
-<a href="portfolio.html" style="text-decoration: none; color: #B9B6AE">목록</a>
-<a href="project.html" style="text-decoration: none">다음 프로젝트 →</a>
+<section class="sec" style="padding-top:24px" id="secCmp">
+<div class="wrap">
+<div class="head rv"><span class="pill">From 3D to Real</span><h2 class="words">시안이 현장이 되기까지</h2></div>
+<p class="pd-hint rv">가운데 막대를 좌우로 밀어 3D 시안과 실제 현장을 비교해 보세요.</p>
+<div class="pd-cmps" id="cmpList">
+<figure class="cmp rv" style="--x:50%">
+<div class="cmp-real"><img src="images/project01-real-1.jpg" alt="현장 사진 — 각도 1"></div>
+<div class="cmp-3d"><img src="images/project01.jpg" alt="3D 시안 — 각도 1"></div>
+<span class="cmp-tag l">3D</span><span class="cmp-tag r">REAL</span>
+<span class="cmp-bar" aria-hidden="true"><i>⇆</i></span>
+<input type="range" min="0" max="100" value="50" aria-label="각도 1: 3D 시안과 현장 사진 비교 — 좌우로 움직여 보세요">
+</figure>
+</div>
 </div>
 </section>
 
-<footer style="border-top: 1px solid #26262B">
-<div style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 56px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; font-size: 14px; line-height: 1.9; color: #8E8A82">
-<div>
-<div style="font-weight: 900; font-size: 20px; color: #F4F1EA; margin-bottom: 16px">EGO<span style="color: #FF5A1F">PLAN</span>COM</div>
+<section class="sec" style="padding-top:24px" id="sec3d">
+<div class="wrap">
+<div class="head rv"><span class="pill">3D Design</span><h2 class="words">3D 시안</h2></div>
+<div class="gallery" id="galRender">
+<figure class="pd-fig rv"><div class="tile"><img src="images/project01.jpg" alt="3D 시안 전경"></div><figcaption>전경</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:24px" id="secSite" hidden>
+<div class="wrap">
+<div class="head rv"><span class="pill">On Site</span><h2 class="words">현장의 디테일</h2></div>
+<div class="gallery" id="galSite"></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:24px">
+<div class="wrap">
+<div class="pnav rv"><a id="pPrev" href="portfolio.html">← 이전 프로젝트</a><a href="portfolio.html" style="color:#8C8C8C">목록</a><a id="pNext" href="portfolio.html">다음 프로젝트 →</a></div>
+</div>
+</section>
+
+<script>
+// 3D ↔ 현장 비교: 막대를 밀거나(마우스·터치) 키보드 좌우 화살표로 움직여요.
+document.querySelectorAll('.cmp input').forEach(r => {
+  const f = r.closest('.cmp'), set = () => f.style.setProperty('--x', r.value + '%');
+  r.addEventListener('input', set); set();
+});
+</script>
+
+<section class="cta">
+<h2 class="rv"><span class="en">WHAT’S YOUR NEXT PLAN?</span>새로운 가능성,<br>함께 현실로 만들어갑니다.</h2>
+<p class="rv">기획을 넘어, 기억에 남는 경험으로.<br>그 시작을 이고플랜컴과 함께하세요.</p>
+<a class="orbtn rv" href="contact.html"><span>Let’s Plan<br>Together</span></a>
+</section>
+
+<footer>
+<div class="wrap">
+<div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGO<span style="color:var(--acc)">PLAN</span>COM</div>
 <div>주식회사 이고플랜컴 · 사업자등록번호 175-86-00201</div>
 <div>서울시 강서구 마곡중앙로 161-8, 두산더랜드파크 B동 1102·1103호</div>
-<div>02-2662-9218 · master@egoplancom.com</div>
-</div>
-<div>
-<div style="font-weight: 700; color: #F4F1EA; margin-bottom: 12px">FAMILY SITE</div>
-<a href="https://egospacelab.com" style="text-decoration: none; font-weight: 700">EGOSPACELAB →</a>
-<div style="margin-top: 28px">© 2026 EGOPLANCOM. All rights reserved.</div>
-</div>
+<div>02-2662-9218 · master@egoplancom.com</div></div>
+<div><b>FAMILY SITE</b><br><a href="https://egospacelab.com">EGOSPACELAB ↗</a><div style="margin-top:20px">© 2026 EGOPLANCOM. All rights reserved.</div></div>
 </div>
 </footer>
 
-</div>
+<script>
+// 푸터 로고: 상단바와 같은 흰색 입체 로고로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
+fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('footLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgF)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<script src="site.js"></script>
+<script src="data.js"></script>
 </body>
 </html>

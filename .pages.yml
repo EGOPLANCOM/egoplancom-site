@@ -1,14 +1,14 @@
 # 이고플랜컴 사이트 관리자 모드 설정 (Pages CMS: https://app.pagescms.org)
 # 관리자 화면에서 고칠 수 있는 내용과 입력 칸을 정해요. 사이트 디자인은 바뀌지 않아요.
 media:
-  input: v2/images
+  input: images
   output: images
 
 content:
   - name: portfolio
     label: 포트폴리오
     type: file
-    path: v2/data/portfolio.json
+    path: data/portfolio.json
     list:
       collapsible:
         collapsed: true
@@ -121,7 +121,7 @@ content:
   - name: company
     label: 회사 정보 (숫자·연혁)
     type: file
-    path: v2/data/company.json
+    path: data/company.json
     fields:
       - name: years
         label: 경력 (YEARS, 년)

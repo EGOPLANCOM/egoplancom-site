@@ -4,108 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이고플랜컴 서비스</title>
-<meta name="description" content="이고플랜컴 서비스: 기획, 디자인, 시공, 행사 진행, 결과 관리">
-<meta property="og:title" content="이고플랜컴 서비스">
-<meta property="og:description" content="이고플랜컴 서비스: 기획, 디자인, 시공, 행사 진행, 결과 관리">
-<meta property="og:type" content="website">
+<meta name="claude:search" content="이고플랜컴 서비스 화면. 기획, 디자인, 시공, 행사 진행, 결과 관리 다섯 단계를 검은 카드로 설명하고, 행사·팝업스토어·컨퍼런스·브랜드 체험 분야를 사진 카드로 보여줍니다.">
+<meta name="description" content="기획부터 행사 진행, 결과 관리까지. 오프라인 행사·팝업스토어·브랜드 체험 공간 기획사 이고플랜컴">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<style>
-body{margin:0;background:#0D0D0F}
-a{color:#F4F1EA}a:hover{color:#FF5A1F}
-@keyframes rise{from{opacity:0;transform:translateY(40px)}}
-.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-@media (prefers-reduced-motion: reduce){.rise{animation:none}}
-*{box-sizing:border-box}
-img{max-width:100%;display:block}
-[data-picture-slot]{overflow:hidden}
-[data-picture-slot] img{width:100%;height:100%;object-fit:cover}
-@media (max-width: 760px){
-  header nav{gap:18px !important;font-size:13px !important;order:3;width:100%;justify-content:space-between}
-  header > div{height:auto !important;padding-top:16px !important;padding-bottom:14px !important}
-  section, footer > div, footer{padding-left:20px !important;padding-right:20px !important}
-  [style*="grid-template-columns: 140px"]{grid-template-columns:1fr !important;gap:12px !important}
-  [style*="grid-template-columns: 160px"]{grid-template-columns:1fr !important;gap:8px !important}
-  form{padding:28px !important}
-  header > div > a:last-child{display:none !important}
-  #top{padding-top:210px !important;padding-bottom:80px !important}
-  .spin{width:150px !important;height:150px !important;top:36px !important;right:20px !important}
-  .breathe-solo{width:76px !important;height:76px !important;top:73px !important;right:57px !important}
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div style="font-family: Pretendard, system-ui, sans-serif; background: #0D0D0F; color: #F4F1EA; min-height: 100vh; overflow: hidden; word-break: keep-all">
-
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(13,13,15,0.88); border-bottom: 1px solid #26262B">
-<div style="max-width: 1280px; margin: 0 auto; padding: 0 40px; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
-<a href="index.html" style="text-decoration: none; font-weight: 900; font-size: 22px; letter-spacing: 0.02em">EGO<span style="color: #FF5A1F">PLAN</span>COM</a>
-<nav aria-label="주 메뉴" style="display: flex; gap: 36px; flex-wrap: wrap; font-size: 15px; font-weight: 700; letter-spacing: 0.08em">
-<a href="index.html" style="text-decoration: none">HOME</a>
-<a href="about.html" style="text-decoration: none">ABOUT</a>
-<a href="service.html" style="text-decoration: none; color: #FF5A1F">SERVICE</a>
-<a href="portfolio.html" style="text-decoration: none">PORTFOLIO</a>
-<a href="contact.html" style="text-decoration: none">CONTACT</a>
+<nav class="nav" id="nav" aria-label="주 메뉴">
+<a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGOPLANCOM</a>
+<script>
+// 상단바 로고: 이미지 대신 EGOPLANCOM 글자로 보여줘요.
+false && fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('navLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgW)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="service.html" class="on" aria-current="page">Service</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+<a class="btn d" href="contact.html">프로젝트 문의 <i aria-hidden="true">↗</i></a>
 </nav>
-<a href="contact.html" style="text-decoration: none; background: #FF5A1F; color: #0D0D0F; font-weight: 800; font-size: 15px; padding: 13px 24px; border-radius: 999px">프로젝트 문의</a>
+
+<header class="ph">
+<div class="ring" aria-hidden="true"><i></i></div>
+<div class="wrap">
+<span class="pill rv">Our Services</span>
+<h1 class="rv">PLAN.<br>DIRECT.<br>RUN<em>.</em></h1>
+<p class="lead rv">기획하고, 연출하고, 운영합니다. 행사가 끝난 뒤 결과 관리까지 한 팀이 맡습니다.</p>
 </div>
 </header>
-<section style="max-width: 1280px; margin: 0 auto; padding: 120px 40px 100px">
-<p style="margin: 0 0 24px; font-size: 15px; font-weight: 700; letter-spacing: 0.24em; color: #FF5A1F">OUR SERVICES</p>
-<h1 class="rise" style="margin: 0; font-size: clamp(52px, 8vw, 120px); line-height: 0.95; font-weight: 900; letter-spacing: -0.03em">PLAN.<br>DIRECT.<br><span style="color: #FF5A1F">RUN.</span></h1>
-<p style="margin: 56px 0 0; max-width: 640px; font-size: 22px; line-height: 1.6; color: #B9B6AE">기획하고, 연출하고, 운영합니다. 행사가 끝난 뒤 결과 관리까지 한 팀이 맡습니다.</p>
-</section>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 0 40px 120px">
-<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; padding: 48px 0; border-top: 1px solid #2E2E34; align-items: start">
-<div style="font-size: 64px; font-weight: 900; line-height: 1; color: #FF5A1F">01</div>
-<div><h2 style="margin: 0; font-size: 40px; font-weight: 900">기획</h2><p style="margin: 8px 0 0; font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: #8E8A82">PLANNING</p></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #D9D6CF">행사의 목표와 대상에 맞춰 콘셉트와 프로그램을 설계합니다.<br>[세부 업무: 예) 콘셉트 제안, 프로그램 구성, 예산·일정 계획]</p>
+<section class="sec" style="padding-top:20px">
+<div class="wrap">
+<div class="head rv"><span class="pill">Process</span><h2 class="words">기획부터 결과 관리까지, 다섯 단계</h2></div>
+<div class="svc">
+<div class="row glass rv"><div class="no">01</div><div><h3>기획</h3><span class="en">PLANNING</span></div><div><p>행사의 목표와 대상에 맞춰 콘셉트와 프로그램을 설계합니다.</p><ul><li>콘셉트 제안</li><li>프로그램 구성</li><li>예산·일정 계획</li></ul></div></div>
+<div class="row glass rv"><div class="no">02</div><div><h3>디자인</h3><span class="en">DESIGN</span></div><div><p>공간, 그래픽, 무대 연출을 하나의 경험으로 디자인합니다.</p><ul><li>공간 디자인</li><li>그래픽</li><li>무대·영상 연출</li></ul></div></div>
+<div class="row glass rv"><div class="no">03</div><div><h3>시공</h3><span class="en">BUILD</span></div><div><p>부스, 팝업, 무대를 직접 제작하고 설치합니다.</p><ul><li>제작물 제작</li><li>설치·철거</li><li>현장 감리</li></ul></div></div>
+<div class="row glass rv"><div class="no">04</div><div><h3>행사 진행</h3><span class="en">OPERATION</span></div><div><p>현장 운영과 진행, 장비와 인력을 책임지고 이끕니다.</p><ul><li>현장 총괄</li><li>영상·음향·조명 운영</li><li>인력 관리</li></ul></div></div>
+<div class="row glass rv"><div class="no">05</div><div><h3>결과 관리</h3><span class="en">REPORT</span></div><div><p>행사가 끝난 뒤 결과를 정리하고 다음 행사로 이어지게 합니다.</p><ul><li>결과 보고서</li><li>현장 기록 사진·영상</li><li>정산</li></ul></div></div>
 </div>
-<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; padding: 48px 0; border-top: 1px solid #2E2E34; align-items: start">
-<div style="font-size: 64px; font-weight: 900; line-height: 1; color: #FF5A1F">02</div>
-<div><h2 style="margin: 0; font-size: 40px; font-weight: 900">디자인</h2><p style="margin: 8px 0 0; font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: #8E8A82">DESIGN</p></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #D9D6CF">공간, 그래픽, 무대 연출을 하나의 경험으로 디자인합니다.<br>[세부 업무: 예) 공간 디자인, 그래픽, 무대·영상 연출]</p>
-</div>
-<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; padding: 48px 0; border-top: 1px solid #2E2E34; align-items: start">
-<div style="font-size: 64px; font-weight: 900; line-height: 1; color: #FF5A1F">03</div>
-<div><h2 style="margin: 0; font-size: 40px; font-weight: 900">시공</h2><p style="margin: 8px 0 0; font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: #8E8A82">BUILD</p></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #D9D6CF">부스, 팝업, 무대를 직접 제작하고 설치합니다.<br>[세부 업무: 예) 제작물 제작, 설치·철거, 현장 감리]</p>
-</div>
-<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; padding: 48px 0; border-top: 1px solid #2E2E34; align-items: start">
-<div style="font-size: 64px; font-weight: 900; line-height: 1; color: #FF5A1F">04</div>
-<div><h2 style="margin: 0; font-size: 40px; font-weight: 900">행사 진행</h2><p style="margin: 8px 0 0; font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: #8E8A82">OPERATION</p></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #D9D6CF">현장 운영과 진행, 장비와 인력을 책임지고 이끕니다.<br>[세부 업무: 예) 현장 총괄, 영상·음향·조명 운영, 인력 관리]</p>
-</div>
-<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; padding: 48px 0; border-top: 1px solid #2E2E34; border-bottom: 1px solid #2E2E34; align-items: start">
-<div style="font-size: 64px; font-weight: 900; line-height: 1; color: #D4FF3A">05</div>
-<div><h2 style="margin: 0; font-size: 40px; font-weight: 900">결과 관리</h2><p style="margin: 8px 0 0; font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: #8E8A82">REPORT</p></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #D9D6CF">행사가 끝난 뒤 결과를 정리하고 다음 행사로 이어지게 합니다.<br>[세부 업무: 예) 결과 보고서, 현장 기록 사진·영상, 정산]</p>
+<p class="rv" style="text-align:center;color:#6A6A6A;font-size:14px;margin-top:20px">※ 단계별 세부 업무는 예시예요. 실제 업무에 맞게 고쳐 주세요.</p>
 </div>
 </section>
 
-
-
-<section style="max-width: 1280px; margin: 0 auto; padding: 140px 40px; text-align: center">
-<p style="margin: 0; font-size: clamp(40px, 6.4vw, 96px); line-height: 1; font-weight: 900; letter-spacing: -0.03em">ONE PLAN.<br>ONE TEAM.<br><span style="color: #FF5A1F">ONE STAGE.</span></p>
-<a href="contact.html" style="display: inline-block; margin-top: 56px; text-decoration: none; background: #FF5A1F; color: #0D0D0F; font-weight: 800; font-size: 18px; padding: 20px 40px; border-radius: 999px">프로젝트 문의하기 →</a>
+<section class="sec" style="padding-top:20px">
+<div class="wrap">
+<div class="head rv"><span class="pill">What We Do</span><h2 class="words">이런 프로젝트를 만듭니다</h2></div>
+<div class="cats">
+<a class="cat rv" href="portfolio.html"><div class="tile"><img src="images/project02.jpg" alt="2026 SAMSUNG C-LAB STARTUP DEMODAY 무대" loading="lazy"></div><h3>행사</h3><p>기업 행사, 런칭 쇼, 시상식</p></a>
+<a class="cat rv" href="portfolio.html"><div class="tile"><img src="images/project01.jpg" alt="듀오마트 서울 팝업스토어" loading="lazy"></div><h3>팝업스토어</h3><p>브랜드 팝업, 기간 한정 매장</p></a>
+<a class="cat rv" href="portfolio.html"><div class="tile"><img src="images/project05.jpg" alt="2026 Nature Conference 현장" loading="lazy"></div><h3>컨퍼런스</h3><p>국제 학회, 포럼, 세미나</p></a>
+<a class="cat rv" href="portfolio.html"><div class="tile"><img src="images/project04.jpg" alt="KT nap nap 브랜드 체험 공간" loading="lazy"></div><h3>브랜드 체험</h3><p>체험 공간, 인터랙티브 콘텐츠</p></a>
+</div>
+</div>
 </section>
 
-<footer style="border-top: 1px solid #26262B">
-<div style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 56px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; font-size: 14px; line-height: 1.9; color: #8E8A82">
-<div>
-<div style="font-weight: 900; font-size: 20px; color: #F4F1EA; margin-bottom: 16px">EGO<span style="color: #FF5A1F">PLAN</span>COM</div>
+<section class="sec">
+<div class="wrap"><p class="oneline rv">ONE PLAN.<br>ONE TEAM.<br>ONE STAGE.</p></div>
+</section>
+
+<section class="cta">
+<h2 class="rv"><span class="en">WHAT’S YOUR NEXT PLAN?</span>새로운 가능성,<br>함께 현실로 만들어갑니다.</h2>
+<p class="rv">기획을 넘어, 기억에 남는 경험으로.<br>그 시작을 이고플랜컴과 함께하세요.</p>
+<a class="orbtn rv" href="contact.html"><span>Let’s Plan<br>Together</span></a>
+</section>
+
+<footer>
+<div class="wrap">
+<div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGO<span style="color:var(--acc)">PLAN</span>COM</div>
 <div>주식회사 이고플랜컴 · 사업자등록번호 175-86-00201</div>
 <div>서울시 강서구 마곡중앙로 161-8, 두산더랜드파크 B동 1102·1103호</div>
-<div>02-2662-9218 · master@egoplancom.com</div>
-</div>
-<div>
-<div style="font-weight: 700; color: #F4F1EA; margin-bottom: 12px">FAMILY SITE</div>
-<a href="https://egospacelab.com" style="text-decoration: none; font-weight: 700">EGOSPACELAB →</a>
-<div style="margin-top: 28px">© 2026 EGOPLANCOM. All rights reserved.</div>
-</div>
+<div>02-2662-9218 · master@egoplancom.com</div></div>
+<div><b>FAMILY SITE</b><br><a href="https://egospacelab.com">EGOSPACELAB ↗</a><div style="margin-top:20px">© 2026 EGOPLANCOM. All rights reserved.</div></div>
 </div>
 </footer>
 
-</div>
+<script>
+// 푸터 로고: 상단바와 같은 흰색 입체 로고로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
+fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('footLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgF)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -4,97 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이고플랜컴 문의하기</title>
-<meta name="description" content="이고플랜컴 프로젝트 문의">
-<meta property="og:title" content="이고플랜컴 문의하기">
-<meta property="og:description" content="이고플랜컴 프로젝트 문의">
-<meta property="og:type" content="website">
+<meta name="claude:search" content="이고플랜컴 문의 화면. 회사명, 담당자, 연락처, 이메일, 프로젝트 유형, 일정, 문의 내용을 적는 검은 카드 폼과 전화·이메일·주소가 있습니다.">
+<meta name="description" content="기획부터 행사 진행, 결과 관리까지. 오프라인 행사·팝업스토어·브랜드 체험 공간 기획사 이고플랜컴">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<style>
-body{margin:0;background:#0D0D0F}
-a{color:#F4F1EA}a:hover{color:#FF5A1F}
-@keyframes rise{from{opacity:0;transform:translateY(40px)}}
-.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-@media (prefers-reduced-motion: reduce){.rise{animation:none}}
-*{box-sizing:border-box}
-img{max-width:100%;display:block}
-[data-picture-slot]{overflow:hidden}
-[data-picture-slot] img{width:100%;height:100%;object-fit:cover}
-@media (max-width: 760px){
-  header nav{gap:18px !important;font-size:13px !important;order:3;width:100%;justify-content:space-between}
-  header > div{height:auto !important;padding-top:16px !important;padding-bottom:14px !important}
-  section, footer > div, footer{padding-left:20px !important;padding-right:20px !important}
-  [style*="grid-template-columns: 140px"]{grid-template-columns:1fr !important;gap:12px !important}
-  [style*="grid-template-columns: 160px"]{grid-template-columns:1fr !important;gap:8px !important}
-  form{padding:28px !important}
-  header > div > a:last-child{display:none !important}
-  #top{padding-top:210px !important;padding-bottom:80px !important}
-  .spin{width:150px !important;height:150px !important;top:36px !important;right:20px !important}
-  .breathe-solo{width:76px !important;height:76px !important;top:73px !important;right:57px !important}
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div style="font-family: Pretendard, system-ui, sans-serif; background: #0D0D0F; color: #F4F1EA; min-height: 100vh; overflow: hidden; word-break: keep-all">
-
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(13,13,15,0.88); border-bottom: 1px solid #26262B">
-<div style="max-width: 1280px; margin: 0 auto; padding: 0 40px; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
-<a href="index.html" style="text-decoration: none; font-weight: 900; font-size: 22px; letter-spacing: 0.02em">EGO<span style="color: #FF5A1F">PLAN</span>COM</a>
-<nav aria-label="주 메뉴" style="display: flex; gap: 36px; flex-wrap: wrap; font-size: 15px; font-weight: 700; letter-spacing: 0.08em">
-<a href="index.html" style="text-decoration: none">HOME</a>
-<a href="about.html" style="text-decoration: none">ABOUT</a>
-<a href="service.html" style="text-decoration: none">SERVICE</a>
-<a href="portfolio.html" style="text-decoration: none">PORTFOLIO</a>
-<a href="contact.html" style="text-decoration: none; color: #FF5A1F">CONTACT</a>
+<nav class="nav" id="nav" aria-label="주 메뉴">
+<a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGOPLANCOM</a>
+<script>
+// 상단바 로고: 이미지 대신 EGOPLANCOM 글자로 보여줘요.
+false && fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('navLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgW)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="service.html">Service</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="contact.html" class="on" aria-current="page">Contact</a></li>
+</ul>
+<a class="btn d" href="contact.html">프로젝트 문의 <i aria-hidden="true">↗</i></a>
 </nav>
-<a href="contact.html" style="text-decoration: none; background: #FF5A1F; color: #0D0D0F; font-weight: 800; font-size: 15px; padding: 13px 24px; border-radius: 999px">프로젝트 문의</a>
+
+<header class="ph">
+<div class="ring" aria-hidden="true"><i></i></div>
+<div class="wrap">
+<span class="pill rv">Contact</span>
+<h1 class="rv">LET’S PLAN<br>TOGETHER<em>.</em></h1>
+<p class="lead rv">다음 행사, 기획부터 함께하세요. 아이디어 단계부터 편하게 문의해 주세요.</p>
 </div>
 </header>
-<section style="max-width: 1280px; margin: 0 auto; padding: 120px 40px 80px">
-<p style="margin: 0 0 24px; font-size: 15px; font-weight: 700; letter-spacing: 0.24em; color: #FF5A1F">CONTACT</p>
-<h1 class="rise" style="margin: 0; font-size: clamp(52px, 8vw, 120px); line-height: 0.95; font-weight: 900; letter-spacing: -0.03em">LET'S PLAN<br><span style="color: #FF5A1F">TOGETHER.</span></h1>
-<p style="margin: 48px 0 0; max-width: 640px; font-size: 22px; line-height: 1.6; color: #B9B6AE">다음 행사, 기획부터 함께하세요. 아이디어 단계부터 편하게 문의해 주세요.</p>
-</section>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 0 40px 120px; display: flex; flex-wrap: wrap; gap: 56px; align-items: start">
-<form style="flex: 999 1 560px; min-width: 0; background: #F4F1EA; color: #0D0D0F; border-radius: 28px; padding: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 20px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">회사명 *<input type="text" style="font-family: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid #C9C3B6; border-radius: 12px; background: #FFFFFF"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">담당자명 *<input type="text" style="font-family: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid #C9C3B6; border-radius: 12px; background: #FFFFFF"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">연락처 *<input type="tel" style="font-family: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid #C9C3B6; border-radius: 12px; background: #FFFFFF"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">이메일 *<input type="email" style="font-family: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid #C9C3B6; border-radius: 12px; background: #FFFFFF"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">프로젝트 유형<select style="font-family: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid #C9C3B6; border-radius: 12px; background: #FFFFFF"><option>선택해 주세요</option><option>행사</option><option>팝업스토어</option><option>전시</option><option>브랜드 체험</option><option>기타</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">예상 일정<input type="text" placeholder="예) 2027년 5월 중" style="font-family: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid #C9C3B6; border-radius: 12px; background: #FFFFFF"></label>
-<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700">문의 내용 *<textarea rows="6" placeholder="행사 목적, 규모, 장소 등 알고 계신 내용을 적어 주세요." style="font-family: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid #C9C3B6; border-radius: 12px; background: #FFFFFF; resize: vertical"></textarea></label>
-<label style="grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #FF5A1F">개인정보 수집 및 이용에 동의합니다. (필수)</label>
-<button type="button" style="grid-column: 1 / -1; font-family: inherit; font-size: 18px; font-weight: 800; padding: 20px; border: none; border-radius: 999px; background: #FF5A1F; color: #0D0D0F; cursor: pointer">문의 보내기 →</button>
+<section class="sec" style="padding-top:20px">
+<div class="wrap cgrid">
+<form class="cform glass rv" novalidate>
+<label>회사명 *<input id="f-company" name="company" type="text" autocomplete="organization" required></label>
+<label>담당자명 *<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+<label>연락처 *<input id="f-tel" name="tel" type="tel" autocomplete="tel" required></label>
+<label>이메일 *<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+<label>프로젝트 유형<select id="f-type" name="type"><option>선택해 주세요</option><option>행사</option><option>팝업스토어</option><option>컨퍼런스</option><option>전시</option><option>브랜드 체험</option><option>기타</option></select></label>
+<label>예상 일정<input id="f-when" name="when" type="text" placeholder="예) 2027년 5월 중"></label>
+<label class="full">예산 범위<select id="f-budget" name="budget"><option>선택해 주세요</option><option>3,000만원 이하</option><option>3,000만 ~ 5,000만원</option><option>5,000만 ~ 1억원</option><option>1억원 이상</option></select></label>
+<label class="full">문의 내용 *<textarea id="f-msg" name="msg" placeholder="행사 목적, 규모, 장소 등 알고 계신 내용을 적어 주세요." required></textarea></label>
+<label class="full">첨부 파일<input id="f-file" name="files" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.hwp,.xls,.xlsx,.zip,.jpg,.jpeg,.png"><small class="hint">기획안, 도면, 참고 이미지 등을 올려 주세요. 여러 개를 함께 고를 수 있어요.</small></label>
+<label class="full chk"><input id="f-agree" name="agree" type="checkbox" required>개인정보 수집 및 이용에 동의합니다. (필수)</label>
+<div class="send"><button class="btn w" type="submit"><i aria-hidden="true">↗</i>문의 보내기</button></div>
+<p class="done" role="status"></p>
 </form>
-
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
-<div><div style="font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: #8E8A82">TEL</div><div style="margin-top: 8px; font-size: 26px; font-weight: 800">02-2662-9218</div></div>
-<div><div style="font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: #8E8A82">E-MAIL</div><div style="margin-top: 8px; font-size: 22px; font-weight: 800">master@egoplancom.com</div></div>
-<div><div style="font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: #8E8A82">ADDRESS</div><div style="margin-top: 8px; font-size: 17px; line-height: 1.7; color: #D9D6CF">서울시 강서구 마곡중앙로 161-8<br>두산더랜드파크 B동 1102·1103호</div></div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; background: #1B1B20; display: flex; align-items: center; justify-content: center; color: #6E6B65; font-size: 15px">지도</div>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8+%EA%B0%95%EC%84%9C%EA%B5%AC+%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%99%EB%A1%9C+161-8" style="align-self: flex-start; text-decoration: none; border: 1px solid #F4F1EA; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 15px">Google 지도에서 보기 →</a>
-</div>
+<dl class="cinfo">
+<div class="glass rv"><dt>TEL</dt><dd>02-2662-9218</dd></div>
+<div class="glass rv"><dt>E-MAIL</dt><dd>master@egoplancom.com</dd></div>
+<div class="glass rv"><dt>ADDRESS</dt><dd>서울시 강서구 마곡중앙로 161-8<small>두산더랜드파크 B동 1102·1103호</small></dd></div>
+<div class="ph-slot rv map"><iframe src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%99%EB%A1%9C%20161-8&hl=ko&z=16&output=embed" title="이고플랜컴 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="btn d maplink" href="https://naver.me/xKyUFLXc" target="_blank" rel="noopener">네이버 지도에서 보기 <i aria-hidden="true">↗</i></a></div>
+</dl>
 </div>
 </section>
 
-<footer style="border-top: 1px solid #26262B">
-<div style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 56px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; font-size: 14px; line-height: 1.9; color: #8E8A82">
-<div>
-<div style="font-weight: 900; font-size: 20px; color: #F4F1EA; margin-bottom: 16px">EGO<span style="color: #FF5A1F">PLAN</span>COM</div>
+
+<footer>
+<div class="wrap">
+<div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGO<span style="color:var(--acc)">PLAN</span>COM</div>
 <div>주식회사 이고플랜컴 · 사업자등록번호 175-86-00201</div>
 <div>서울시 강서구 마곡중앙로 161-8, 두산더랜드파크 B동 1102·1103호</div>
-<div>02-2662-9218 · master@egoplancom.com</div>
-</div>
-<div>
-<div style="font-weight: 700; color: #F4F1EA; margin-bottom: 12px">FAMILY SITE</div>
-<a href="https://egospacelab.com" style="text-decoration: none; font-weight: 700">EGOSPACELAB →</a>
-<div style="margin-top: 28px">© 2026 EGOPLANCOM. All rights reserved.</div>
-</div>
+<div>02-2662-9218 · master@egoplancom.com</div></div>
+<div><b>FAMILY SITE</b><br><a href="https://egospacelab.com">EGOSPACELAB ↗</a><div style="margin-top:20px">© 2026 EGOPLANCOM. All rights reserved.</div></div>
 </div>
 </footer>
 
-</div>
+<script>
+// 푸터 로고: 상단바와 같은 흰색 입체 로고로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
+fetch('intro.html').then(r => r.text()).then(t => {
+  const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
+  const L = JSON.parse(m[1]);
+  const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
+  const d = L.map(s => sub(s.o) + s.h.map(sub).join('')).join('');
+  document.getElementById('footLogo').innerHTML = '<svg viewBox="-5.05 -1.1 10.1 2.2" aria-hidden="true"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F4F4"/><stop offset="1" stop-color="#CFCFCF"/></linearGradient></defs><path d="' + d + '" fill="url(#lgF)" fill-rule="evenodd" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".02"/></svg>';
+}).catch(() => {});
+</script>
+<script src="site.js"></script>
 </body>
 </html>
