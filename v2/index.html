@@ -74,10 +74,10 @@ body.intro-on{overflow:hidden}
 @media(max-width:400px){.nav .btn{font-size:0;gap:0;padding:4px}}
 </style>
 <nav class="nav" id="nav" aria-label="주 메뉴">
-<a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGO<b>PLAN</b>COM</a>
+<a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGOPLANCOM</a>
 <script>
-// 상단바 로고: 인트로와 같은 로고 모양(AI 파일)을 흰색 입체로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
-fetch('intro.html').then(r => r.text()).then(t => {
+// 상단바 로고: 이미지 대신 EGOPLANCOM 글자로 보여줘요.
+false && fetch('intro.html').then(r => r.text()).then(t => {
   const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
   const L = JSON.parse(m[1]);
   const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
@@ -97,7 +97,7 @@ fetch('intro.html').then(r => r.text()).then(t => {
 
 <style>
 .hero{position:relative;height:max(100vh,680px);overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s ease}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease}
 .hero.on canvas{opacity:1}
 .hero .txt{position:absolute;inset:0;max-width:1680px;margin:0 auto;padding:0 clamp(24px,5vw,96px);display:grid;grid-template-columns:1.2fr minmax(300px,28vw) 1fr;align-items:center;pointer-events:none;margin-top:-6vh}
 .hero .txt>*{pointer-events:auto;opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -129,6 +129,14 @@ fetch('intro.html').then(r => r.text()).then(t => {
 @media (prefers-reduced-motion:reduce){.rtitle{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 .3em}.rtitle .mask i{transform:none;font-size:clamp(28px,5vw,90px)}}
 .tile.more{display:flex;align-items:flex-start;justify-content:flex-end;padding:14px;min-height:0}
 @media(max-width:760px){.tile.big{aspect-ratio:4/3}.bento .col{grid-template-columns:1fr 1fr}}
+/* 메인 원의 의미: 하나의 아이디어 */
+.hero .oneidea{position:absolute;left:50%;top:65.7%;transform:translate(-50%,calc(-50% + 12px));margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s ease .6s,transform 1.2s cubic-bezier(.2,.7,.2,1) .6s}
+.hero.on .oneidea{opacity:1;transform:translate(-50%,-50%)}
+.hero .oneidea b{display:flex;align-items:center;gap:12px;font-family:"Archivo",Pretendard,sans-serif;font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:12px;letter-spacing:.32em;color:#E6E6E6}
+.hero .oneidea b::before,.hero .oneidea b::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,#8C8C8C)}
+.hero .oneidea b::after{transform:scaleX(-1)}
+.hero .oneidea span{font-size:13px;color:#7A7A7A;white-space:nowrap}
+@media(max-width:860px){.hero .oneidea{top:57%;gap:6px}.hero .oneidea span{font-size:12px}}
 </style>
 <header class="hero" id="top">
 <canvas id="orb" aria-hidden="true"></canvas>
@@ -137,6 +145,7 @@ fetch('intro.html').then(r => r.text()).then(t => {
 <div class="side"><p><span class="one">오래도록 기억되는 순간은 우연히 만들어지지 않습니다.</span><br>이고플랜컴은 하나의 아이디어가 특별한 경험이 되는 모든 순간을 함께합니다.</p>
 <a class="btn w" href="contact.html"><i aria-hidden="true">↗</i>프로젝트 문의</a></div>
 </div>
+<p class="oneidea"><b>ONE IDEA</b><span>모든 경험은 하나의 아이디어에서 시작됩니다.</span></p>
 <div class="scroll" aria-hidden="true">SCROLL</div>
 </header>
 
@@ -553,12 +562,18 @@ fetch('intro.html').then(r => r.text()).then(t => {
     let visible = true;
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
     const t0 = performance.now();
+    const heroEl = document.getElementById('top'); let dropT0 = null;
+    const bounce = x => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; };
     function frame(now) {
       const t = (now - t0) / 1000;
       m1.uniforms.uT.value = m2.uniforms.uT.value = t;
       orb.rotation.y = t * .12 + mx * .4; refl.rotation.y = orb.rotation.y;
       orb.rotation.x = my * .2; refl.rotation.x = -orb.rotation.x;
-      const bob = Math.sin(t * .8) * .04; orb.position.y = .05 + bob; refl.position.y = 2 * -1.15 - .05 - bob;
+      // 인트로가 걷히면 원이 화면 위에서 떨어져 바닥에 통통 튀며 자리 잡아요
+      if (dropT0 === null && heroEl.classList.contains('on')) dropT0 = now;
+      const dk = dropT0 === null ? 0 : Math.min(1, (now - dropT0) / 1500);
+      const drop = reduce ? 0 : (1 - bounce(dk)) * (camera.position.z > 10 ? 6 : 4.2);
+      const bob = Math.sin(t * .8) * .04 * dk; orb.position.y = .05 + bob + drop; refl.position.y = 2 * -1.15 - .05 - bob - drop;
       renderer.render(scene, camera);
       if (!reduce) requestAnimationFrame(loop);
     }
@@ -567,5 +582,36 @@ fetch('intro.html').then(r => r.text()).then(t => {
   }
 }
 </script>
+<style>
+/* ── 모바일 정렬 정리 (가로 760px 이하) ──
+   원칙: 제목·본문·버튼은 왼쪽 정렬로 통일, 홈 첫 화면·하단 문의(CTA)·한 줄 슬로건만 가운데 정렬. 섹션 간격은 좁게. */
+@media(max-width:760px){
+  .sec{padding:64px 0}
+  .head{text-align:left;margin-bottom:28px}
+  .head h2{font-size:26px}
+  .head .btn{margin-top:18px}
+  .nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .num{padding:22px 6px 18px;border-radius:16px}
+  .num b{font-size:34px}
+  .num span{margin-top:8px;font-size:11px;line-height:1.45;letter-spacing:0}
+  .filters{justify-content:flex-start;gap:8px;margin-bottom:28px}
+  .filters button{font-size:14px;padding:9px 16px;min-height:40px}
+  .sec p.rv[style*="text-align:center"],.pd-hint{text-align:left!important}
+  .pd-hint{margin:-12px 0 18px}
+  .cta{padding:96px 20px 110px}
+  .cta h2{margin-bottom:36px}
+  .cta p{margin:-20px 0 36px}
+}
+@media(max-width:760px){
+  .steps{grid-template-columns:1fr;gap:10px}
+  .step{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;text-align:left;padding:18px 48px 18px 18px}
+  .step b{grid-row:1/3;font-size:15px;letter-spacing:.04em}
+  .step strong{margin:0 0 2px;font-size:17px}
+  .step span{grid-column:2;font-size:13.5px}
+  .st{left:auto;right:16px;top:50%;margin-top:-10px}
+  .team{margin-top:16px}
+  .team span{font-size:13px;padding:9px 16px;white-space:nowrap}
+}
+</style>
 </body>
 </html>

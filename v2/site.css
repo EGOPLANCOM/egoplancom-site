@@ -241,3 +241,31 @@ a.work:hover .tile img{transform:scale(1.04)}
 a.work:hover .tile::after,a.work:focus-visible .tile::after{opacity:1;transform:none}
 a.work:hover h3{color:#fff}
 a.work:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:12px}
+
+/* ── 모바일 정렬 정리 (가로 760px 이하) ──
+   원칙: 제목·본문·버튼은 왼쪽 정렬로 통일, 홈 첫 화면·하단 문의(CTA)·한 줄 슬로건만 가운데 정렬. 섹션 간격은 좁게. */
+@media(max-width:760px){
+  .sec{padding:64px 0}
+  .head{text-align:left;margin-bottom:28px}
+  .head h2{font-size:26px}
+  .head .btn{margin-top:18px}
+  .nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .num{padding:22px 6px 18px;border-radius:16px}
+  .num b{font-size:34px}
+  .num span{margin-top:8px;font-size:11px;line-height:1.45;letter-spacing:0}
+  .filters{justify-content:flex-start;gap:8px;margin-bottom:28px}
+  .filters button{font-size:14px;padding:9px 16px;min-height:40px}
+  .sec p.rv[style*="text-align:center"],.pd-hint{text-align:left!important}
+  .pd-hint{margin:-12px 0 18px}
+  .cta{padding:96px 20px 110px}
+  .cta h2{margin-bottom:36px}
+  .cta p{margin:-20px 0 36px}
+}
+@media(max-width:760px){
+  .ph{padding:120px 0 44px}
+  .ph .pill{margin-bottom:20px}
+  .ph p.lead{margin-top:20px;font-size:16px}
+  .ph .ring{width:240px;right:-110px;top:64px;transform:none;opacity:.4}
+  .pd-head{padding-bottom:28px}
+  .pd-meta{margin-top:28px}
+}

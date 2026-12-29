@@ -14,10 +14,10 @@
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="주 메뉴">
-<a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGO<b>PLAN</b>COM</a>
+<a class="logo" id="navLogo" href="index.html" aria-label="EGOPLANCOM 홈">EGOPLANCOM</a>
 <script>
-// 상단바 로고: 인트로와 같은 로고 모양(AI 파일)을 흰색 입체로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
-fetch('intro.html').then(r => r.text()).then(t => {
+// 상단바 로고: 이미지 대신 EGOPLANCOM 글자로 보여줘요.
+false && fetch('intro.html').then(r => r.text()).then(t => {
   const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
   const L = JSON.parse(m[1]);
   const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';
