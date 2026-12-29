@@ -67,9 +67,15 @@ content:
         type: boolean
         default: false
         description: 체크하면 3D 칸이 비어 있을 때 대표 사진을 대신 보여줘요.
+      - name: show_compare
+        label: "[노출] 3D ↔ 현장 비교"
+        type: boolean
+        default: true
+        description: 끄면 '시안이 현장이 되기까지' 섹션이 안 보여요. 켜 두면 3D와 현장 사진이 **둘 다** 있는 각도만 나와요.
       - name: render_angle1
         label: 3D 시안 — 비교 각도 1
         type: image
+        description: 비워 두고 '대표 사진이 3D 시안'에 체크하면 대표 사진을 써요.
       - name: real_angle1
         label: 현장 사진 — 3D와 같은 각도 1
         type: image
@@ -79,20 +85,40 @@ content:
       - name: real_angle2
         label: 현장 사진 — 3D와 같은 각도 2
         type: image
+      - name: show_render
+        label: "[노출] 3D 시안"
+        type: boolean
+        default: true
+        description: 끄면 '3D 시안' 섹션이 안 보여요. 켜 두면 사진을 올린 칸만 나와요.
       - name: render_main
         label: 3D 시안 — 전경
         type: image
+        description: 비워 두고 '대표 사진이 3D 시안'에 체크하면 대표 사진을 써요.
       - name: render_space
         label: 3D 시안 — 주요 공간
         type: image
-      - name: details
-        label: 현장 디테일 사진 (2장)
-        type: image
-        options:
-          multiple: { max: 2 }
-      - name: people
-        label: 사람이 있는 현장 사진
-        type: image
+      - name: show_site
+        label: "[노출] 현장 사진"
+        type: boolean
+        default: true
+        description: 끄면 '현장의 디테일' 섹션이 안 보여요. 켜 두면 올린 사진만 나와요.
+      - name: site_photos
+        label: 현장 사진 (개수 제한 없음)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {fields.caption}"
+        description: "+ 버튼으로 계속 추가하고, 끌어서 순서를 바꿀 수 있어요. 2장씩 나란히 나오고, 홀수면 마지막 사진은 가로로 넓게 나와요."
+        fields:
+          - name: image
+            label: 사진
+            type: image
+            required: true
+          - name: caption
+            label: 사진 설명 (선택)
+            type: string
+            description: "예) 디테일, 현장의 사람들"
 
   - name: company
     label: 회사 정보 (숫자·연혁)

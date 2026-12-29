@@ -45,20 +45,19 @@
       $('pPlace').textContent = P.place || '-';
       $('pRole').innerHTML = (P.role || []).map(r => '<span>' + esc(r) + '</span>').join('');
       if (P.cover) { $('pHero').src = P.cover; $('pHero').alt = P.name; }
-      const cm = document.querySelectorAll('.cmp');
-      const fillCmp = (f, r3, real, k) => { if (!f) return;
-        f.querySelector('.cmp-3d').innerHTML = r3 ? img(r3, P.name + ' 3D 시안 ' + k) : slot('3D 시안 — 각도 ' + k, k === 2 ? 'alt3d' : '');
-        f.querySelector('.cmp-real').innerHTML = real ? img(real, P.name + ' 현장 사진 ' + k) : slot('현장 사진 — 3D와 같은 각도 ' + k); };
-      fillCmp(cm[0], P.render_angle1 || or3d, P.real_angle1, 1);
-      fillCmp(cm[1], P.render_angle2, P.real_angle2, 2);
-      const figs = document.querySelectorAll('.pd-fig');                 // 0 전경, 1 주요 공간, 2·3 디테일, 4 사람
-      const put = (k, src, label, cls) => { const f = figs[k]; if (!f) return; const box = f.firstElementChild;
-        const el = document.createElement('div'); el.innerHTML = src ? '<div class="tile' + (cls ? ' ' + cls : '') + '">' + img(src, P.name + ' ' + label) + '</div>' : slot(label, cls); box.replaceWith(el.firstElementChild); };
-      put(0, P.render_main || or3d, '전경 3D');
-      put(1, P.render_space, '주요 공간 3D');
-      const d = P.details || [];
-      put(2, d[0], '디테일 사진 1'); put(3, d[1], '디테일 사진 2');
-      put(4, P.people, '사람이 있는 현장 사진', 'people');
+      // 사진 섹션: 관리자 화면에서 '노출'을 끄면 섹션째 숨기고, 켜 두면 사진을 올린 칸만 보여줘요
+      const fig = (src, cap, full) => '<figure class="pd-fig rv in' + (full ? ' full' : '') + '"><div class="tile">' + img(src, P.name + (cap ? ' ' + cap : '')) + '</div>' + (cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '') + '</figure>';
+      const show = (id, on) => { const s = $(id); if (s) s.hidden = !on; };
+      const pairs = [[P.render_angle1 || or3d, P.real_angle1], [P.render_angle2, P.real_angle2]].filter(([a, b]) => a && b);
+      $('cmpList').innerHTML = pairs.map(([a, b], k) => '<figure class="cmp rv in" style="--x:50%"><div class="cmp-real">' + img(b, P.name + ' 현장 사진 ' + (k + 1)) + '</div><div class="cmp-3d">' + img(a, P.name + ' 3D 시안 ' + (k + 1)) + '</div><span class="cmp-tag l">3D</span><span class="cmp-tag r">REAL</span><span class="cmp-bar" aria-hidden="true"><i>⇆</i></span><input type="range" min="0" max="100" value="50" aria-label="각도 ' + (k + 1) + ': 3D 시안과 현장 사진 비교 — 좌우로 움직여 보세요"></figure>').join('');
+      $('cmpList').querySelectorAll('.cmp input').forEach(r => { const f = r.closest('.cmp'), set = () => f.style.setProperty('--x', r.value + '%'); r.addEventListener('input', set); set(); });
+      show('secCmp', P.show_compare !== false && pairs.length > 0);
+      const renders = [[P.render_main || or3d, '전경'], [P.render_space, '주요 공간']].filter(([s]) => s);
+      $('galRender').innerHTML = renders.map(([s, c], k) => fig(s, c, renders.length % 2 && k === renders.length - 1)).join('');
+      show('sec3d', P.show_render !== false && renders.length > 0);
+      const site = (P.site_photos || []).map(x => typeof x === 'string' ? { image: x } : x).filter(x => x && x.image);
+      $('galSite').innerHTML = site.map((x, k) => fig(x.image, x.caption, site.length % 2 && k === site.length - 1)).join('');
+      show('secSite', P.show_site !== false && site.length > 0);
       $('pPrev').href = 'project.html?p=' + ((i - 1 + n) % n + 1);
       $('pNext').href = 'project.html?p=' + ((i + 1) % n + 1);
     }

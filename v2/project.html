@@ -62,48 +62,41 @@ false && fetch('intro.html').then(r => r.text()).then(t => {
 </div>
 </section>
 
-<section class="sec" style="padding-top:24px">
+<section class="sec" style="padding-top:24px" id="secCmp">
 <div class="wrap">
 <div class="head rv"><span class="pill">From 3D to Real</span><h2 class="words">시안이 현장이 되기까지</h2></div>
 <p class="pd-hint rv">가운데 막대를 좌우로 밀어 3D 시안과 실제 현장을 비교해 보세요.</p>
-<div class="pd-cmps">
+<div class="pd-cmps" id="cmpList">
 <figure class="cmp rv" style="--x:50%">
-<div class="cmp-real"><div class="ph-slot">현장 사진 — 3D와 같은 각도 1</div></div>
-<div class="cmp-3d" id="p3dA"><img src="images/project01.jpg" alt="3D 시안 — 각도 1"></div>
+<div class="cmp-real"><img src="images/project01-real-1.jpg" alt="현장 사진 — 각도 1"></div>
+<div class="cmp-3d"><img src="images/project01.jpg" alt="3D 시안 — 각도 1"></div>
 <span class="cmp-tag l">3D</span><span class="cmp-tag r">REAL</span>
 <span class="cmp-bar" aria-hidden="true"><i>⇆</i></span>
 <input type="range" min="0" max="100" value="50" aria-label="각도 1: 3D 시안과 현장 사진 비교 — 좌우로 움직여 보세요">
 </figure>
-<figure class="cmp rv" style="--x:50%">
-<div class="cmp-real"><div class="ph-slot">현장 사진 — 3D와 같은 각도 2</div></div>
-<div class="cmp-3d"><div class="ph-slot  alt3d">3D 시안 — 각도 2</div></div>
-<span class="cmp-tag l">3D</span><span class="cmp-tag r">REAL</span>
-<span class="cmp-bar" aria-hidden="true"><i>⇆</i></span>
-<input type="range" min="0" max="100" value="50" aria-label="각도 2: 3D 시안과 현장 사진 비교 — 좌우로 움직여 보세요">
-</figure>
 </div>
 </div>
 </section>
 
-<section class="sec" style="padding-top:24px">
+<section class="sec" style="padding-top:24px" id="sec3d">
 <div class="wrap">
 <div class="head rv"><span class="pill">3D Design</span><h2 class="words">3D 시안</h2></div>
-<div class="gallery">
-<figure class="pd-fig rv"><div class="tile" id="p3dB"><img src="images/project01.jpg" alt="3D 시안 전경"></div><figcaption>전경</figcaption></figure>
-<figure class="pd-fig rv"><div class="ph-slot">주요 공간 3D</div><figcaption>주요 공간</figcaption></figure>
+<div class="gallery" id="galRender">
+<figure class="pd-fig rv"><div class="tile"><img src="images/project01.jpg" alt="3D 시안 전경"></div><figcaption>전경</figcaption></figure>
 </div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:24px" id="secSite" hidden>
+<div class="wrap">
+<div class="head rv"><span class="pill">On Site</span><h2 class="words">현장의 디테일</h2></div>
+<div class="gallery" id="galSite"></div>
 </div>
 </section>
 
 <section class="sec" style="padding-top:24px">
 <div class="wrap">
-<div class="head rv"><span class="pill">On Site</span><h2 class="words">현장의 디테일</h2></div>
-<div class="gallery">
-<figure class="pd-fig rv"><div class="ph-slot">디테일 사진 1</div><figcaption>디테일</figcaption></figure>
-<figure class="pd-fig rv"><div class="ph-slot">디테일 사진 2</div><figcaption>디테일</figcaption></figure>
-</div>
-<figure class="pd-fig rv" style="margin-top:12px"><div class="ph-slot  people">사람이 있는 현장 사진 1</div><figcaption>현장의 사람들</figcaption></figure>
-<div class="pnav rv" style="margin-top:56px"><a id="pPrev" href="portfolio.html">← 이전 프로젝트</a><a href="portfolio.html" style="color:#8C8C8C">목록</a><a id="pNext" href="portfolio.html">다음 프로젝트 →</a></div>
+<div class="pnav rv"><a id="pPrev" href="portfolio.html">← 이전 프로젝트</a><a href="portfolio.html" style="color:#8C8C8C">목록</a><a id="pNext" href="portfolio.html">다음 프로젝트 →</a></div>
 </div>
 </section>
 

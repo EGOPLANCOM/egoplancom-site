@@ -13,7 +13,11 @@
     ],
     "cover": "images/project01.jpg",
     "cover_is_3d": true,
-    "real_angle1": "images/project01-real-1.jpg"
+    "real_angle1": "images/project01-real-1.jpg",
+    "show_compare": true,
+    "show_render": true,
+    "show_site": true,
+    "site_photos": []
   },
   {
     "published": true,
@@ -31,7 +35,11 @@
       "시스템"
     ],
     "cover": "images/project02.jpg",
-    "cover_is_3d": false
+    "cover_is_3d": false,
+    "show_compare": true,
+    "show_render": true,
+    "show_site": true,
+    "site_photos": []
   },
   {
     "published": true,
@@ -47,7 +55,11 @@
       "시스템"
     ],
     "cover": "images/project03.jpg",
-    "cover_is_3d": true
+    "cover_is_3d": true,
+    "show_compare": true,
+    "show_render": true,
+    "show_site": true,
+    "site_photos": []
   },
   {
     "published": true,
@@ -63,7 +75,11 @@
       "시스템"
     ],
     "cover": "images/project04.jpg",
-    "cover_is_3d": true
+    "cover_is_3d": true,
+    "show_compare": true,
+    "show_render": true,
+    "show_site": true,
+    "site_photos": []
   },
   {
     "published": true,
@@ -81,7 +97,11 @@
       "시스템"
     ],
     "cover": "images/project05.jpg",
-    "cover_is_3d": false
+    "cover_is_3d": false,
+    "show_compare": true,
+    "show_render": true,
+    "show_site": true,
+    "site_photos": []
   },
   {
     "published": true,
@@ -97,6 +117,10 @@
       "시스템"
     ],
     "cover": "images/project06.jpg",
-    "cover_is_3d": false
+    "cover_is_3d": false,
+    "show_compare": true,
+    "show_render": true,
+    "show_site": true,
+    "site_photos": []
   }
 ]

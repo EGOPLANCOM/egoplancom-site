@@ -269,3 +269,8 @@ a.work:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:12p
   .pd-head{padding-bottom:28px}
   .pd-meta{margin-top:28px}
 }
+
+/* 상세 화면 사진: 홀수 장이면 마지막 사진은 가로로 넓게 */
+.gallery .pd-fig.full{grid-column:1/-1}
+.gallery .pd-fig.full .tile{aspect-ratio:21/9}
+@media(max-width:860px){.gallery .pd-fig.full .tile{aspect-ratio:4/3}}
