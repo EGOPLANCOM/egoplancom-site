@@ -43,10 +43,6 @@ content:
         label: 고객사
         type: string
         required: true
-      - name: agency
-        label: 대행사
-        type: string
-        description: 없으면 비워 두세요.
       - name: date
         label: 날짜
         type: string

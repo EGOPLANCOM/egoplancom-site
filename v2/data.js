@@ -4,7 +4,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CAT_ORDER = ['행사', '팝업스토어', '브랜드 체험', '컨퍼런스', '전시', '기타'];
   const get = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); });
-  const meta = p => esc(p.client) + (p.agency ? ' / ' + esc(p.agency) : '') + (p.date ? ' · ' + esc(p.date) : '');
+  const meta = p => esc(p.client) + (p.date ? ' · ' + esc(p.date) : '');
   const card = (p, i, withCat) => '<a class="work rv in" href="project.html?p=' + (i + 1) + '"' + (withCat ? ' data-cat="' + esc(p.category) + '"' : '') + '>' +
     '<div class="tile">' + (p.cover ? '<img src="' + esc(p.cover) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') + '</div>' +
     '<h3>' + esc(p.name) + '</h3><p>' + meta(p) + '</p><span class="tag">' + [p.category].concat(p.role || []).filter(Boolean).map(esc).join(' · ') + '</span></a>';
@@ -41,7 +41,6 @@
       $('pTitle').innerHTML = esc(P.title_en || P.name).replace(/\n/g, '<br>') + '<em>.</em>';
       $('pName').textContent = P.name;
       $('pClient').textContent = P.client || '-';
-      $('pAgency').textContent = P.agency || '-';
       $('pDate').textContent = P.date || '-';
       $('pPlace').textContent = P.place || '-';
       $('pRole').innerHTML = (P.role || []).map(r => '<span>' + esc(r) + '</span>').join('');

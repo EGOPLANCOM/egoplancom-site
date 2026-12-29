@@ -199,7 +199,7 @@ footer b{color:var(--ink)}
 .pd-head{padding-bottom:40px}
 .pd-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .pd-head h1{font-size:clamp(40px,6vw,112px)}
-.pd-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);margin:44px 0 0;border-top:1px solid #222;border-bottom:1px solid #222}
+.pd-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr);margin:44px 0 0;border-top:1px solid #222;border-bottom:1px solid #222}
 .pd-meta div{padding:22px 20px 22px 0}
 .pd-meta div+div{padding-left:20px;border-left:1px solid #1C1C1C}
 .pd-meta dt{font-size:12px;letter-spacing:.2em;color:#6A6A6A;margin-bottom:10px}
