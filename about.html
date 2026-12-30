@@ -112,7 +112,7 @@ false && fetch('intro.html').then(r => r.text()).then(t => {
 
 <footer>
 <div class="wrap">
-<div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGO<span style="color:var(--acc)">PLAN</span>COM</div>
+<div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGOPLANCOM</div>
 <div>주식회사 이고플랜컴 · 사업자등록번호 175-86-00201</div>
 <div>서울시 강서구 마곡중앙로 161-8, 두산더랜드파크 B동 1102·1103호</div>
 <div>02-2662-9218 · master@egoplancom.com</div></div>
@@ -121,8 +121,8 @@ false && fetch('intro.html').then(r => r.text()).then(t => {
 </footer>
 
 <script>
-// 푸터 로고: 상단바와 같은 흰색 입체 로고로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
-fetch('intro.html').then(r => r.text()).then(t => {
+// 푸터 로고: 이미지 대신 EGOPLANCOM 글자로 보여줘요.
+false && fetch('intro.html').then(r => r.text()).then(t => {
   const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
   const L = JSON.parse(m[1]);
   const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';

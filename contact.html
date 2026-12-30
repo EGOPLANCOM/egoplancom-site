@@ -54,8 +54,15 @@ false && fetch('intro.html').then(r => r.text()).then(t => {
 <label>예상 일정<input id="f-when" name="when" type="text" placeholder="예) 2027년 5월 중"></label>
 <label class="full">예산 범위<select id="f-budget" name="budget"><option>선택해 주세요</option><option>3,000만원 이하</option><option>3,000만 ~ 5,000만원</option><option>5,000만 ~ 1억원</option><option>1억원 이상</option></select></label>
 <label class="full">문의 내용 *<textarea id="f-msg" name="msg" placeholder="행사 목적, 규모, 장소 등 알고 계신 내용을 적어 주세요." required></textarea></label>
-<label class="full">첨부 파일<input id="f-file" name="files" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.hwp,.xls,.xlsx,.zip,.jpg,.jpeg,.png"><small class="hint">기획안, 도면, 참고 이미지 등을 올려 주세요. 여러 개를 함께 고를 수 있어요.</small></label>
-<label class="full chk"><input id="f-agree" name="agree" type="checkbox" required>개인정보 수집 및 이용에 동의합니다. (필수)</label>
+<label class="full">첨부 파일<input id="f-file" name="files" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.hwp,.xls,.xlsx,.zip,.jpg,.jpeg,.png"><small class="hint">기획안, 도면, 참고 이미지 등을 올려 주세요. 여러 개를 함께 고를 수 있고, 잘못 고른 파일은 목록에서 지울 수 있어요. (최대 10개, 모두 합쳐 20MB)</small></label>
+<div class="full privacy"><label class="chk"><input id="f-agree" name="agree" type="checkbox" required>개인정보 수집 및 이용에 동의합니다. (필수)</label>
+<details><summary>내용 보기</summary><dl>
+<dt>수집 항목</dt><dd>회사명, 담당자명, 연락처, 이메일, 문의 내용, 첨부 파일</dd>
+<dt>이용 목적</dt><dd>문의 확인 및 답변, 프로젝트 상담</dd>
+<dt>보관 기간</dt><dd>문의 접수일로부터 1년 보관 후 파기 (관련 법령에 따라 보관이 필요한 경우 해당 기간까지)</dd>
+<dt>동의 거부</dt><dd>동의하지 않을 수 있으며, 이 경우 문의 폼 대신 전화·이메일로 문의하실 수 있어요.</dd>
+</dl></details></div>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
 <div class="send"><button class="btn w" type="submit"><i aria-hidden="true">↗</i>문의 보내기</button></div>
 <p class="done" role="status"></p>
 </form>
@@ -71,7 +78,7 @@ false && fetch('intro.html').then(r => r.text()).then(t => {
 
 <footer>
 <div class="wrap">
-<div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGO<span style="color:var(--acc)">PLAN</span>COM</div>
+<div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGOPLANCOM</div>
 <div>주식회사 이고플랜컴 · 사업자등록번호 175-86-00201</div>
 <div>서울시 강서구 마곡중앙로 161-8, 두산더랜드파크 B동 1102·1103호</div>
 <div>02-2662-9218 · master@egoplancom.com</div></div>
@@ -80,8 +87,8 @@ false && fetch('intro.html').then(r => r.text()).then(t => {
 </footer>
 
 <script>
-// 푸터 로고: 상단바와 같은 흰색 입체 로고로 그려요. 불러오지 못하면 글자 로고가 그대로 보여요.
-fetch('intro.html').then(r => r.text()).then(t => {
+// 푸터 로고: 이미지 대신 EGOPLANCOM 글자로 보여줘요.
+false && fetch('intro.html').then(r => r.text()).then(t => {
   const m = t.match(/const LOGO = (\[[\s\S]*?\]);/); if (!m) return;
   const L = JSON.parse(m[1]);
   const sub = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L') + 'Z';

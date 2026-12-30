@@ -74,16 +74,75 @@
     if (empty) empty.style.display = shown ? 'none' : 'block';
   }));
 
-  // 문의 폼: 아직 메일 연결 전이라, 보내기를 누르면 안내만 보여요
+  // 첨부 파일: 고른 파일을 목록으로 보여주고, 하나씩 지울 수 있어요. 다시 고르면 목록에 더해져요.
+  {
+    const fi = document.getElementById('f-file');
+    if (fi && window.DataTransfer) {
+      let kept = [];
+      const ul = document.createElement('ul'); ul.className = 'flist'; ul.setAttribute('aria-label', '고른 첨부 파일');
+      fi.closest('label').after(ul);
+      const kb = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + 'KB' : (n / 1048576).toFixed(1) + 'MB';
+      const sync = () => {
+        const dt = new DataTransfer(); kept.forEach(f => dt.items.add(f)); fi.files = dt.files;
+        ul.innerHTML = kept.map((f, k) => '<li><span class="fn"></span><span class="fs">' + kb(f.size) + '</span><button type="button" data-k="' + k + '">삭제</button></li>').join('');
+        ul.querySelectorAll('.fn').forEach((s, k) => { s.textContent = kept[k].name; s.title = kept[k].name; });
+        ul.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-label', kept[k].name + ' 삭제'));
+        ul.hidden = !kept.length;
+      };
+      fi.addEventListener('change', () => {
+        [...fi.files].forEach(f => { if (!kept.some(x => x.name === f.name && x.size === f.size)) kept.push(f); });
+        sync();
+      });
+      ul.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        kept.splice(+b.dataset.k, 1); sync();
+        const nb = ul.querySelectorAll('button')[Math.min(+b.dataset.k, kept.length - 1)]; (nb || fi).focus();
+      });
+      fi.form && fi.form.addEventListener('reset', () => setTimeout(() => { kept = []; sync(); }));
+      sync();
+    }
+  }
+
+  // 문의 폼 → 구글 Apps Script(시트 기록 + 메일 알림 + 첨부파일 드라이브 저장)
+  // 아래 주소가 비어 있으면 '아직 연결 전' 안내만 보여요.
+  const FORM_ENDPOINT = '';
   const form = document.querySelector('.cform');
-  if (form) form.addEventListener('submit', e => {
+  if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
-    const done = form.querySelector('.done');
-    done.style.display = 'block';
-    done.textContent = '문의 폼은 아직 메일과 연결되기 전이에요. 02-2662-9218 또는 master@egoplancom.com으로 연락해 주세요.';
+    const done = form.querySelector('.done'), btn = form.querySelector('.send button');
+    const say = (t, ok) => { done.style.display = 'block'; done.textContent = t; done.classList.toggle('ok', !!ok); };
+    const fallback = ' 급하시면 02-2662-9218 또는 master@egoplancom.com으로 연락해 주세요.';
+    if (!FORM_ENDPOINT) return say('문의 폼은 아직 메일과 연결되기 전이에요.' + fallback);
+    const bad = [...form.querySelectorAll('[required]')].find(el => el.type === 'checkbox' ? !el.checked : !el.value.trim());
+    if (bad) { say(bad.type === 'checkbox' ? '개인정보 수집·이용에 동의해 주세요.' : '* 표시된 칸을 모두 적어 주세요.'); bad.focus(); return; }
+    const em = form.querySelector('[name=email]');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { say('이메일 주소를 확인해 주세요.'); em.focus(); return; }
+    const list = [...(form.querySelector('[type=file]')?.files || [])];
+    const MB = 1024 * 1024, total = list.reduce((n, f) => n + f.size, 0);
+    if (list.length > 10) return say('첨부 파일은 10개까지 올릴 수 있어요.');
+    if (total > 20 * MB) return say('첨부 파일은 모두 합쳐 20MB까지 올릴 수 있어요. 큰 파일은 문의 내용에 공유 링크로 적어 주세요.');
+    const val = n => (form.querySelector('[name=' + n + ']')?.value || '').trim();
+    const pick = n => { const v = val(n); return v === '선택해 주세요' ? '' : v; };
+    btn.disabled = true; const label = btn.innerHTML; btn.innerHTML = '보내는 중…';
+    say(list.length ? '첨부 파일을 올리는 중이에요. 잠시만 기다려 주세요.' : '보내는 중이에요.', false);
+    try {
+      const files = await Promise.all(list.map(f => new Promise((ok, no) => {
+        const r = new FileReader();
+        r.onload = () => ok({ name: f.name, type: f.type, data: String(r.result).split(',')[1] || '' });
+        r.onerror = no; r.readAsDataURL(f);
+      })));
+      const body = { company: val('company'), name: val('name'), tel: val('tel'), email: val('email'), type: pick('type'), when: val('when'),
+        budget: pick('budget'), msg: val('msg'), agree: form.querySelector('[name=agree]').checked, website: val('website'), files };
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+      const out = await res.json().catch(() => ({}));
+      if (!out.ok) throw new Error(out.error || '');
+      form.reset();
+      say('문의가 접수됐어요. 확인 후 영업일 기준 1~2일 안에 연락드릴게요.', true);
+    } catch (err) {
+      say((err && err.message ? err.message + ' ' : '') + '문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.' + fallback);
+    } finally { btn.disabled = false; btn.innerHTML = label; }
   });
 }
-
 // 문의 버튼 가루 효과 (홈과 같아요)
 document.querySelectorAll('.orbtn.dust').forEach(btn => {
   const cv = btn.querySelector('canvas'); if (!cv) return;
@@ -138,4 +197,25 @@ document.querySelectorAll('.orbtn.dust').forEach(btn => {
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) go(); }).observe(btn);
   addEventListener('resize', () => { setup(); go(); });
   setup(); go();
+});
+
+// 서브 상단 원: 원 안 빛 효과는 뺐어요
+document.querySelectorAll('.ph .ring').forEach(ring => {
+});
+// 서브 상단 원: 마우스 빛 효과는 뺐어요
+[].forEach(ring => {
+  const g = document.createElement('span'); g.className = 'glare'; ring.appendChild(g);
+  let tx = 50, ty = 38, x = 50, y = 38, raf = 0;
+  const step = () => {
+    x += (tx - x) * .12; y += (ty - y) * .12;
+    ring.style.setProperty('--mx', x.toFixed(2) + '%'); ring.style.setProperty('--my', y.toFixed(2) + '%');
+    raf = (Math.abs(tx - x) > .1 || Math.abs(ty - y) > .1) ? requestAnimationFrame(step) : 0;
+  };
+  ring.addEventListener('pointerenter', () => ring.classList.add('on'));
+  ring.addEventListener('pointerleave', () => { ring.classList.remove('on'); tx = 50; ty = 38; if (!raf) raf = requestAnimationFrame(step); });
+  ring.addEventListener('pointermove', e => {
+    const r = ring.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
+    if (!raf) raf = requestAnimationFrame(step);
+  });
 });
