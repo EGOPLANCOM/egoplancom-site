@@ -4,7 +4,7 @@
 
   // 제목을 단어로 나눠서, 스크롤하면 회색 → 흰색으로 채워져요
   document.querySelectorAll('.words').forEach(el => {
-    el.innerHTML = el.textContent.split(' ').map(w => '<span>' + w + '</span>').join(' ');
+    el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(line => line.trim().split(/\s+/).filter(Boolean).map(w => '<span>' + w + '</span>').join(' ')).join('<br>');
   });
   function fillWords() {
     document.querySelectorAll('.words').forEach(el => {
