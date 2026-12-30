@@ -83,3 +83,59 @@
     done.textContent = '문의 폼은 아직 메일과 연결되기 전이에요. 02-2662-9218 또는 master@egoplancom.com으로 연락해 주세요.';
   });
 }
+
+// 문의 버튼 가루 효과 (홈과 같아요)
+document.querySelectorAll('.orbtn.dust').forEach(btn => {
+  const cv = btn.querySelector('canvas'); if (!cv) return;
+  const cx = cv.getContext('2d'), PAD = 48, N = 1100;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, d, P = [], mx = -999, my = -999, hover = 0, hv = 0, burst = 0, vis = true, raf = 0;
+  const g = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  function edge(s) {
+    const r = H / 2, st = W - H, L = 2 * st + 2 * Math.PI * r; s = ((s % L) + L) % L;
+    if (s < st) return [r + s, 0, 0, -1];
+    s -= st; if (s < Math.PI * r) { const a = -Math.PI / 2 + s / r; return [W - r + Math.cos(a) * r, r + Math.sin(a) * r, Math.cos(a), Math.sin(a)]; }
+    s -= Math.PI * r; if (s < st) return [W - r - s, H, 0, 1];
+    s -= st; const a = Math.PI / 2 + s / r; return [r + Math.cos(a) * r, r + Math.sin(a) * r, Math.cos(a), Math.sin(a)];
+  }
+  function setup() {
+    W = btn.offsetWidth; H = btn.offsetHeight; d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = (W + PAD * 2) * d; cv.height = (H + PAD * 2) * d;
+    const L = 2 * (W - H) + Math.PI * H;
+    P = Array.from({ length: N }, () => {
+      const e = edge(Math.random() * L), far = Math.random() < .28;
+      const off = far ? Math.abs(g()) * 13 + 2 : g() * 1.6;
+      const hx = e[0] + e[2] * off + PAD, hy = e[1] + e[3] * off + PAD;
+      return { hx, hy, x: hx, y: hy, vx: 0, vy: 0, nx: e[2], ny: e[3], far, s: Math.random() * 1.1 + .5, ph: Math.random() * 6.28, sp: .6 + Math.random() * 1.6, a: far ? .25 + Math.random() * .5 : .55 + Math.random() * .45 };
+    });
+  }
+  function frame(ms) {
+    raf = 0; if (!vis) return;
+    const t = ms / 1000; hv += (hover - hv) * .08; burst *= .9;
+    cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, W + PAD * 2, H + PAD * 2);
+    cx.globalCompositeOperation = 'lighter';
+    cx.lineWidth = 1; cx.strokeStyle = 'rgba(160,150,255,' + (.28 + .2 * hv) + ')'; cx.shadowColor = 'rgba(125,110,255,.95)'; cx.shadowBlur = 10;
+    cx.beginPath(); cx.roundRect ? cx.roundRect(PAD, PAD, W, H, H / 2) : cx.rect(PAD, PAD, W, H); cx.stroke(); cx.shadowBlur = 0;
+    for (const p of P) {
+      const wob = reduce ? 0 : Math.sin(t * p.sp + p.ph);
+      const spread = (p.far ? 4 + 10 * hv : .6 + 1.2 * hv) * wob + burst * (p.far ? 26 : 10) * (.5 + Math.abs(wob));
+      const tx = p.hx + p.nx * spread, ty = p.hy + p.ny * spread;
+      const dx = p.x - mx, dy = p.y - my, dd = dx * dx + dy * dy;
+      if (dd < 2200) { const f = (2200 - dd) / 2200 * 2.4, l = Math.sqrt(dd) || 1; p.vx += dx / l * f; p.vy += dy / l * f; }
+      p.vx += (tx - p.x) * .06; p.vy += (ty - p.y) * .06; p.vx *= .82; p.vy *= .82; p.x += p.vx; p.y += p.vy;
+      const tw = .55 + .45 * Math.sin(t * 3 * p.sp + p.ph * 2);
+      cx.fillStyle = 'rgba(185,175,255,' + (p.a * tw * (.75 + .35 * hv)).toFixed(3) + ')';
+      cx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+    }
+    cx.globalCompositeOperation = 'source-over';
+    if (!reduce) raf = requestAnimationFrame(frame);
+  }
+  const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  btn.addEventListener('pointerenter', () => { hover = 1; go(); });
+  btn.addEventListener('pointerleave', () => { hover = 0; mx = my = -999; });
+  btn.addEventListener('pointermove', e => { const r = btn.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * W + PAD; my = (e.clientY - r.top) / r.height * H + PAD; });
+  btn.addEventListener('pointerdown', () => { burst = 1; go(); });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) go(); }).observe(btn);
+  addEventListener('resize', () => { setup(); go(); });
+  setup(); go();
+});
