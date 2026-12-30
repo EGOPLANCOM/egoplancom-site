@@ -52,7 +52,8 @@ false && fetch('intro.html').then(r => r.text()).then(t => {
 <label>이메일 *<input id="f-email" name="email" type="email" autocomplete="email" required></label>
 <label>프로젝트 유형<select id="f-type" name="type"><option>선택해 주세요</option><option>행사</option><option>팝업스토어</option><option>컨퍼런스</option><option>전시</option><option>브랜드 체험</option><option>기타</option></select></label>
 <label>예상 일정<input id="f-when" name="when" type="text" placeholder="예) 2027년 5월 중"></label>
-<label class="full">예산 범위<select id="f-budget" name="budget"><option>선택해 주세요</option><option>3,000만원 이하</option><option>3,000만 ~ 5,000만원</option><option>5,000만 ~ 1억원</option><option>1억원 이상</option></select></label>
+<label>행사 지역<select id="f-region" name="region"><option>선택해 주세요</option><option>서울</option><option>경기도</option><option>강원도</option><option>충청북도</option><option>충청남도</option><option>전라북도</option><option>전라남도</option><option>경상북도</option><option>경상남도</option><option>제주도</option><option>기타 (직접 입력)</option></select><input id="f-region-etc" name="region_etc" type="text" placeholder="지역을 적어 주세요. 예) 부산, 인천, 세종" aria-label="행사 지역 직접 입력" hidden></label>
+<label>예산 범위<select id="f-budget" name="budget"><option>선택해 주세요</option><option>3,000만원 이하</option><option>3,000만 ~ 5,000만원</option><option>5,000만 ~ 1억원</option><option>1억원 이상</option></select></label>
 <label class="full">문의 내용 *<textarea id="f-msg" name="msg" placeholder="행사 목적, 규모, 장소 등 알고 계신 내용을 적어 주세요." required></textarea></label>
 <label class="full">첨부 파일<input id="f-file" name="files" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.hwp,.xls,.xlsx,.zip,.jpg,.jpeg,.png"><small class="hint">기획안, 도면, 참고 이미지 등을 올려 주세요. 여러 개를 함께 고를 수 있고, 잘못 고른 파일은 목록에서 지울 수 있어요. (최대 10개, 모두 합쳐 20MB)</small></label>
 <div class="full privacy"><label class="chk"><input id="f-agree" name="agree" type="checkbox" required>개인정보 수집 및 이용에 동의합니다. (필수)</label>
@@ -79,7 +80,7 @@ false && fetch('intro.html').then(r => r.text()).then(t => {
 <footer>
 <div class="wrap">
 <div><div id="footLogo" aria-label="EGOPLANCOM" style="font-weight:800;font-size:18px;color:var(--ink);margin-bottom:16px">EGOPLANCOM</div>
-<div>주식회사 이고플랜컴 · 사업자등록번호 175-86-00201</div>
+<div>주식회사 이고플랜컴 · 대표자 김남훈 · 사업자등록번호 175-86-00201</div>
 <div>서울시 강서구 마곡중앙로 161-8, 두산더랜드파크 B동 1102·1103호</div>
 <div>02-2662-9218 · master@egoplancom.com</div></div>
 <div><b>FAMILY SITE</b><br><a href="https://egospacelab.com">EGOSPACELAB ↗</a><div style="margin-top:20px">© 2026 EGOPLANCOM. All rights reserved.</div></div>

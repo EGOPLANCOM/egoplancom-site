@@ -105,6 +105,11 @@
 
   // 문의 폼 → 구글 Apps Script(시트 기록 + 메일 알림 + 첨부파일 드라이브 저장)
   // 아래 주소가 비어 있으면 '아직 연결 전' 안내만 보여요.
+  // 행사 지역: '기타 (직접 입력)'을 고르면 바로 아래에 직접 적는 칸이 나와요
+  {
+    const rs = document.getElementById('f-region'), re = document.getElementById('f-region-etc');
+    if (rs && re) rs.addEventListener('change', () => { const on = rs.value === '기타 (직접 입력)'; re.hidden = !on; if (on) re.focus(); else re.value = ''; });
+  }
   const FORM_ENDPOINT = '';
   const form = document.querySelector('.cform');
   if (form) form.addEventListener('submit', async e => {
@@ -131,7 +136,7 @@
         r.onload = () => ok({ name: f.name, type: f.type, data: String(r.result).split(',')[1] || '' });
         r.onerror = no; r.readAsDataURL(f);
       })));
-      const body = { company: val('company'), name: val('name'), tel: val('tel'), email: val('email'), type: pick('type'), when: val('when'),
+      const body = { company: val('company'), name: val('name'), tel: val('tel'), email: val('email'), type: pick('type'), when: val('when'), region: pick('region') === '기타 (직접 입력)' ? (val('region_etc') || '기타') : pick('region'),
         budget: pick('budget'), msg: val('msg'), agree: form.querySelector('[name=agree]').checked, website: val('website'), files };
       const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
       const out = await res.json().catch(() => ({}));
