@@ -163,6 +163,16 @@ footer b{color:var(--ink)}
 .cat h3{margin:16px 0 4px;font-size:22px}
 .cat p{margin:0;color:var(--mute);font-size:15px}
 .oneline{text-align:center;font-family:"Archivo",Pretendard,sans-serif;font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(30px,5vw,84px);line-height:1.05;background:linear-gradient(180deg,#FFFFFF 40%,#9A9A9A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 한 줄 슬로건: 화면에 들어오면 한 줄씩 아래에서 솟아오르고, 그 뒤로 빛줄기가 글자 위를 물결처럼 지나가요 */
+.oneline{background:none;color:var(--ink)}
+.oneline .ol{display:block;overflow:hidden;padding:.04em .12em .1em}
+.oneline .ol i{display:block;font-style:normal;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.98) 50%,transparent 62%),linear-gradient(180deg,#E6E6E6 30%,#6E6E6E 100%);background-size:260% 100%,100% 100%;background-position:160% 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,255,255,.18));transform:translateY(112%);transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.oneline.in .ol i{transform:none;animation:olSheen 5s ease-in-out 1.4s infinite,olGlow 5s ease-in-out 1.4s infinite}
+.oneline .ol:nth-child(2) i{transition-delay:.18s;animation-delay:1.6s,1.6s}
+.oneline .ol:nth-child(3) i{transition-delay:.36s;animation-delay:1.8s,1.8s}
+@keyframes olSheen{0%{background-position:160% 0,0 0}55%,100%{background-position:-60% 0,0 0}}
+@keyframes olGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,255,255,.18))}28%{filter:drop-shadow(0 0 14px rgba(255,255,255,.45)) drop-shadow(0 0 34px rgba(255,255,255,.2))}}
+@media (prefers-reduced-motion:reduce){.oneline .ol i{transform:none;background-position:-60% 0,0 0}}
 @media(max-width:900px){.svc .row{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Portfolio */
