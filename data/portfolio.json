@@ -16,7 +16,17 @@
     "show_compare": true,
     "real_angle1": "images/project01-real-1.jpg",
     "show_render": true,
-    "show_site": true
+    "render_main": "images/KakaoTalk_Photo_2026-12-30-19-42-44.png",
+    "render_space": "images/KakaoTalk_Photo_2026-12-30-19-43-03.png",
+    "show_site": true,
+    "site_photos": [
+      {
+        "image": "images/KakaoTalk_Photo_2026-12-30-19-42-24 001.jpeg"
+      },
+      {
+        "image": "images/KakaoTalk_Photo_2026-12-30-19-42-24 003.jpeg"
+      }
+    ]
   },
   {
     "show": "홈+포트폴리오",
@@ -74,7 +84,15 @@
     "render_angle1": "images/project04.jpg",
     "real_angle1": "images/네온 나프나프 겨울 팝업 스토어.png",
     "show_render": true,
-    "show_site": true
+    "show_site": true,
+    "site_photos": [
+      {
+        "image": "images/KakaoTalk_Photo_2026-12-30-19-44-17 009.jpeg"
+      },
+      {
+        "image": "images/KakaoTalk_Photo_2026-12-30-19-44-17 011.jpeg"
+      }
+    ]
   },
   {
     "show": "홈+포트폴리오",
