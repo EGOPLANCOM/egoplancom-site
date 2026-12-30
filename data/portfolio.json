@@ -71,6 +71,7 @@
     "cover": "images/project04.jpg",
     "cover_is_3d": true,
     "show_compare": true,
+    "render_angle1": "images/네온 나프나프 겨울 팝업 스토어.png",
     "show_render": true,
     "show_site": true
   },
