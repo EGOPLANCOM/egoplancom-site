@@ -54,7 +54,7 @@ content:
         type: select
         options:
           multiple: true
-          values: [기획, 운영, 공간 디자인, 디자인, 그래픽, 시공, 제작, 시스템, 영상]
+          values: [기획, 운영, 디자인, 시공, 시스템]
       - name: cover
         label: 대표 사진
         type: image
