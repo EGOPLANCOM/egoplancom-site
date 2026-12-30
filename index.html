@@ -618,6 +618,18 @@ false && fetch('intro.html').then(r => r.text()).then(t => {
   .team{margin-top:16px}
   .team span{font-size:13px;padding:9px 16px;white-space:nowrap}
 }
+/* 휴대폰·태블릿(마우스 없음): 손가락으로 누르는 동안 PC에서 마우스를 올렸을 때처럼 커져요 */
+@media (hover:none){
+  a,button{-webkit-tap-highlight-color:transparent}
+  .tile img,a.work .tile img{transition:transform .25s ease}
+  .tile:active img,a.work:active .tile img{transform:scale(1.06)}
+  a.work:active .tile::after{opacity:1;transform:none}
+  a.work:active h3{color:#fff}
+  .orbtn:active{transform:scale(1.08) translateY(-3px)}
+  .btn:active,.maplink:active .btn{transform:scale(1.04)}
+  .btn:active i,.maplink:active .btn i{transform:rotate(-45deg)}
+  .filters button:active{transform:scale(1.05);border-color:#555;color:#fff}
+}
 /* 모바일 간격 정리 (가로 760px 이하): 섹션 사이·문의 영역·상단 제목 영역의 여백을 줄여요 */
 @media(max-width:760px){
   .sec{padding:44px 0}
@@ -690,6 +702,10 @@ document.querySelectorAll('.orbtn.dust').forEach(btn => {
   addEventListener('resize', () => { setup(); go(); });
   setup(); go();
 });
+</script>
+<script>
+// iOS 사파리에서 누르는 동안(:active) 효과가 보이도록 해요
+document.addEventListener('touchstart', () => {}, { passive: true });
 </script>
 <script src="data.js"></script>
 </body>

@@ -16,19 +16,10 @@
   const FS = `
 precision highp float;
 uniform vec2 uCen; uniform float uSc; uniform mat3 uRot; uniform sampler2D uTex;
-uniform float uK; uniform vec2 uHov; uniform float uFade;
+uniform float uK; uniform vec2 uHov; uniform float uFade; uniform vec3 uPop;
 const float PI=3.14159265; const float R=${ROWS}.;
 // 구 위 한 점이 어느 칸(줄, 칸)의 사진인지 찾아서 색을 돌려줘요. a: 사진 안쪽 정도
-vec4 card(vec3 q,float aa){
-  float lat=asin(clamp(q.y,-1.,1.));
-  float fr=(lat+PI*.5)/PI*R; float row=floor(fr);
-  if(row<1.||row>R-2.) return vec4(0.);
-  float lc=(row+.5)/R*PI-PI*.5;
-  float h=PI/R; float cols=max(3.,floor(2.*PI*cos(lc)/(h*1.32)));
-  float lon=atan(q.x,q.z)+PI+row*.73;
-  float fc=lon/(2.*PI)*cols; float col=mod(floor(fc),cols);
-  float w=2.*PI*cos(lat)/cols;
-  vec2 p=vec2((fract(fc)-.5)*w,(fract(fr)-.5)*h);
+vec4 cardAt(float row,float col,vec2 p,float w,float h,float aa){
   float g=.022; vec2 hs=vec2(w*.5-g,h*.5-g); float rad=.028;
   vec2 d=abs(p)-hs+rad; float sd=length(max(d,0.))+min(max(d.x,d.y),0.)-rad;
   float m=1.-smoothstep(-aa,aa,sd);
@@ -48,6 +39,18 @@ vec4 card(vec3 q,float aa){
   if(row==uHov.x&&col==uHov.y) c=c*1.12+.05;
   return vec4(c,m);
 }
+vec4 card(vec3 q,float aa){
+  float lat=asin(clamp(q.y,-1.,1.));
+  float fr=(lat+PI*.5)/PI*R; float row=floor(fr);
+  if(row<1.||row>R-2.) return vec4(0.);
+  float lc=(row+.5)/R*PI-PI*.5;
+  float h=PI/R; float cols=max(3.,floor(2.*PI*cos(lc)/(h*1.32)));
+  float lon=atan(q.x,q.z)+PI+row*.73;
+  float fc=lon/(2.*PI)*cols; float col=mod(floor(fc),cols);
+  float w=2.*PI*cos(lat)/cols;
+  vec2 p=vec2((fract(fc)-.5)*w,(fract(fr)-.5)*h);
+  return cardAt(row,col,p,w,h,aa);
+}
 void main(){
   vec2 uv=(gl_FragCoord.xy-uCen)/uSc;
   vec3 ro=vec3(0.,0.,3.2), rd=normalize(vec3(uv,-3.04));
@@ -63,6 +66,29 @@ void main(){
   float al=bk.a*.4;
   float sh=mix(.28,1.,smoothstep(0.,.55,facing));
   col=mix(col,f.rgb*sh,f.a); al=mix(al,1.,f.a);
+  // 마우스를 올린 사진: 구 밖으로 살짝 떠오르며 커지고, 아래에 그림자가 져요
+  if(uPop.z>.001){
+    float pa=uPop.z, Rp=1.+.08*pa;
+    float h2=b*b-(dot(ro,ro)-Rp*Rp);
+    if(h2>0.){
+      vec3 pp=ro+rd*(-b-sqrt(h2)); vec3 q=uRot*(pp/Rp);
+      float pr=uPop.x, pc=uPop.y;
+      float lc=(pr+.5)/R*PI-PI*.5, hh=PI/R, cols=max(3.,floor(2.*PI*cos(lc)/(hh*1.32)));
+      float lat=asin(clamp(q.y,-1.,1.));
+      float lon=atan(q.x,q.z)+PI+pr*.73;
+      float dl=mod(lon-(pc+.5)/cols*2.*PI+PI,2.*PI)-PI;
+      float zm=1.+.26*pa;
+      vec2 p=vec2(dl*cos(lc),lat-lc)/zm;
+      float w=2.*PI*cos(lc)/cols;
+      vec2 hs=vec2(w*.5-.022,hh*.5-.022);
+      vec2 dd=abs(p)-hs+.028; float sd=length(max(dd,0.))+min(max(dd.x,dd.y),0.)-.028;
+      float shd=(1.-smoothstep(-.01,.1,sd))*.6*pa;
+      vec4 c4=cardAt(pr,pc,p,w,hh,aa/zm);
+      float pf=max(dot(normalize(pp),-rd),0.);
+      vec3 c3=c4.rgb*(1.04+.08*pa)*mix(.45,1.,smoothstep(0.,.5,pf));
+      col=mix(col*(1.-shd),c3,c4.a); al=max(al,max(c4.a,shd));
+    }
+  }
   // 가장자리 은은한 빛 테
   float rim=pow(1.-facing,6.)*.25; col+=vec3(rim); al=max(al,rim);
   gl_FragColor=vec4(col*uFade,al*uFade);
@@ -77,7 +103,7 @@ void main(){
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = n => gl.getUniformLocation(pr, n);
-  const uCen = U('uCen'), uSc = U('uSc'), uRot = U('uRot'), uK = U('uK'), uHov = U('uHov'), uFade = U('uFade');
+  const uCen = U('uCen'), uSc = U('uSc'), uRot = U('uRot'), uK = U('uK'), uHov = U('uHov'), uFade = U('uFade'), uPop = U('uPop');
 
   // ── 사진 모으기 ──
   const FALLBACK = ['images/project01.jpg', 'images/project02.jpg', 'images/project03.jpg', 'images/project04.jpg', 'images/project05.jpg', 'images/project06.jpg'].map(src => ({ src, p: 0 }));
@@ -177,15 +203,23 @@ void main(){
     hov = k ? [k[0], k[1]] : [-1, -1];
     canvas.style.cursor = k ? 'grab' : '';
   });
-  canvas.addEventListener('pointerdown', e => { if (!pick(e.clientX, e.clientY)) return; drag = { x: e.clientX }; moved = 0; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerleave', e => { if (!drag && e.pointerType !== 'touch') hov = [-1, -1]; });
+  canvas.addEventListener('pointerdown', e => { if (!pick(e.clientX, e.clientY)) return; hov = [-1, -1]; drag = { x: e.clientX }; moved = 0; canvas.setPointerCapture(e.pointerId); });
+  let tapT = 0;
   canvas.addEventListener('pointerup', e => {
     if (!drag) return; drag = null;
+    // 휴대폰: 사진을 톡 누르면(끌지 않고) 그 사진이 떠오르며 커졌다가 잠시 뒤 제자리로 돌아가요
+    if (e.pointerType === 'touch' && moved < 8) {
+      const k = pick(e.clientX, e.clientY);
+      if (k) { hov = [k[0], k[1]]; clearTimeout(tapT); tapT = setTimeout(() => { hov = [-1, -1]; }, 2200); }
+    }
   });
   canvas.addEventListener('pointercancel', () => { drag = null; });
   canvas.style.touchAction = 'pan-y';
   let visible = true;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
   let last = performance.now(), t1 = null;
+  let popR = -1, popC = -1, popA = 0;   // 떠오른 사진 (줄, 칸, 정도)
   const oneEl = heroEl.querySelector('.oneidea');
   function frame(ms) {
     const dt = Math.min(.05, (ms - last) / 1000); last = ms;
@@ -204,6 +238,11 @@ void main(){
       gl.uniform2f(uCen, cxp * dpr, canvas.height - cyp * dpr);
       gl.uniform1f(uSc, rad * dpr * (o ? Math.max(.02, e) : .82 + .18 * e));
       gl.uniformMatrix3fv(uRot, false, rotM());
+      { const on = hov[0] >= 0 && !drag;
+        if (on && (hov[0] !== popR || hov[1] !== popC) && popA < .03) { popR = hov[0]; popC = hov[1]; }
+        const tg = on && hov[0] === popR && hov[1] === popC ? 1 : 0;
+        popA += (tg - popA) * (reduce ? 1 : Math.min(1, dt * (tg ? 9 : 14)));
+        gl.uniform3f(uPop, popR, popC, popA); }
       gl.uniform1f(uK, K); gl.uniform2f(uHov, hov[0], hov[1]); gl.uniform1f(uFade, o ? Math.min(1, e * 2.5) : e);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }

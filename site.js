@@ -219,3 +219,6 @@ document.querySelectorAll('.ph .ring').forEach(ring => {
     if (!raf) raf = requestAnimationFrame(step);
   });
 });
+
+// iOS 사파리에서 누르는 동안(:active) 효과가 보이도록 해요
+document.addEventListener('touchstart', () => {}, { passive: true });

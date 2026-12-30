@@ -97,6 +97,11 @@ footer b{color:var(--ink)}
 .ph{position:relative;padding:clamp(150px,20vh,220px) 0 clamp(70px,10vh,120px);overflow:visible}
 .ph .wrap{position:relative;z-index:1}
 .ph .pill{margin-bottom:28px}
+.ph .pill{font-size:18px;font-weight:600;gap:12px;padding:11px 24px 11px 19px}
+.ph .pill::before{width:10px;height:10px}
+/* 서브 상단 표시: 주황 점이 녹화 중(REC)처럼 깜빡이며 둥글게 퍼져요 */
+.ph .pill::before{animation:recDot 1.6s ease-in-out infinite}
+@keyframes recDot{0%{opacity:1;box-shadow:0 0 0 0 rgba(255,90,31,.6)}50%{opacity:.3;box-shadow:0 0 0 7px rgba(255,90,31,0)}100%{opacity:1;box-shadow:0 0 0 0 rgba(255,90,31,0)}}
 .ph p.lead{margin:28px 0 0;max-width:620px;color:var(--mute);font-size:17px;line-height:1.75}
 .ph .ring{position:absolute;right:clamp(-180px,-6vw,-60px);top:50%;width:clamp(320px,38vw,620px);aspect-ratio:1;transform:translateY(-46%);border-radius:50%;pointer-events:none;z-index:0}
 /* 서브 상단 원: 짙은 유리 원판 + 얇은 크롬 테두리 위로 무지갯빛 반짝임 두 줄기가 서로 반대로 돌아요 */
@@ -137,12 +142,22 @@ footer b{color:var(--ink)}
 /* Service */
 .svc{display:grid;gap:14px}
 .svc .row{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,48px);align-items:start;padding:clamp(26px,3vw,40px)}
+.svc .row{position:relative;isolation:isolate;border-color:transparent}
+.svc .row::before,.svc .row::after{content:"";position:absolute;border-radius:inherit;pointer-events:none;z-index:-1}
+.svc .row::before{inset:-1px;padding:1px;background:conic-gradient(from var(--na),#0A0A0A 0deg,#3A3A3A 50deg,#9A9A9A 95deg,#5A5A5A 125deg,#0A0A0A 180deg,#262626 230deg,#7A7A7A 280deg,#0A0A0A 330deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:navRing 7s linear infinite;opacity:.6}
+.svc .row::after{inset:0;background:linear-gradient(105deg,transparent 38%,rgba(225,225,225,.09) 50%,transparent 62%);background-size:260% 100%;animation:navSheen 6s ease-in-out infinite}
+.svc .row:nth-child(2)::before,.svc .row:nth-child(2)::after{animation-delay:-1.4s}
+.svc .row:nth-child(3)::before,.svc .row:nth-child(3)::after{animation-delay:-2.8s}
+.svc .row:nth-child(4)::before,.svc .row:nth-child(4)::after{animation-delay:-4.2s}
+.svc .row:nth-child(5)::before,.svc .row:nth-child(5)::after{animation-delay:-5.6s}
 .svc .no{font-family:"Archivo",Pretendard,sans-serif;font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(40px,4vw,64px);line-height:1;color:var(--acc)}
 .svc h3{margin:0;font-size:clamp(24px,2.4vw,34px)}
 .svc .en{display:block;margin-top:6px;font-size:13px;letter-spacing:.2em;color:#6A6A6A}
 .svc p{margin:0;color:#BDBDBD;font-size:17px;line-height:1.8}
-.svc ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.svc li{font-size:13px;color:#BDBDBD;border:1px solid #2A2A2A;border-radius:999px;padding:5px 12px}
+.svc ul{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid #262626}
+.svc li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#E6E6E6;padding:12px 2px;border-bottom:1px solid #262626}
+.svc li::before{content:"+";color:var(--acc);font-weight:700;font-size:17px;line-height:1;flex:none}
+
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,24px)}
 .cat .tile{aspect-ratio:3/4;min-height:0}
 .cat h3{margin:16px 0 4px;font-size:22px}
@@ -321,8 +336,22 @@ a.work:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:12p
   .cta h2{margin-bottom:28px}
   .cta p{margin:-12px 0 28px}
   .ph{padding:104px 0 28px}
-  .ph .pill{margin-bottom:16px}
+  .ph .pill{margin-bottom:16px;font-size:16px;padding:9px 20px 9px 16px}
+  .ph{overflow-x:clip}
   .ph p.lead{margin-top:16px}
   .oneline{margin:0}
   footer{padding:36px 0 32px}
+}
+
+/* 휴대폰·태블릿(마우스 없음): 손가락으로 누르는 동안 PC에서 마우스를 올렸을 때처럼 커져요 */
+@media (hover:none){
+  a,button{-webkit-tap-highlight-color:transparent}
+  .tile img,a.work .tile img{transition:transform .25s ease}
+  .tile:active img,a.work:active .tile img{transform:scale(1.06)}
+  a.work:active .tile::after{opacity:1;transform:none}
+  a.work:active h3{color:#fff}
+  .orbtn:active{transform:scale(1.08) translateY(-3px)}
+  .btn:active,.maplink:active .btn{transform:scale(1.04)}
+  .btn:active i,.maplink:active .btn i{transform:rotate(-45deg)}
+  .filters button:active{transform:scale(1.05);border-color:#555;color:#fff}
 }
